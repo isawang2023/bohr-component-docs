@@ -35,6 +35,7 @@ def validate(contract_path, report_path):
     errors = []
     errors.extend(validate_online_execution(expected, results))
     errors.extend(validate_business_scenarios(c, expected))
+    errors.extend(validate_document_roots(c, expected))
     if not c.get("scope"):
         errors.append("缺任务范围")
     refs = c.get("references", [])
@@ -106,6 +107,40 @@ def validate(contract_path, report_path):
             errors.append(key + ": 原始证据类型不匹配")
     return {"record_check": "未通过" if errors else "通过", "errors": errors,
             "checked_items": len(expected), "component_acceptance": "需结合实际证据人工判定"}
+
+
+def validate_document_roots(contract, checks):
+    """Check declared deliverable locations, not actual canvas separation."""
+    if 'component-documentation' not in contract.get('deliverables', []):
+        return []
+    roots = contract.get('document_roots')
+    if not isinstance(roots, dict):
+        return ['完整组件文档缺document_roots']
+    errors, locations = [], {}
+    for role in ('rules', 'examples'):
+        root = roots.get(role)
+        if not isinstance(root, dict):
+            errors.append(role + ': 缺独立文档定位')
+            continue
+        if any(not isinstance(root.get(k), str) or not root[k].strip()
+               for k in ('file_key', 'node_id')):
+            errors.append(role + ': 缺file_key/node_id')
+        else:
+            locations[role] = (root['file_key'], root['node_id'])
+        ids = root.get('checks')
+        if not isinstance(ids, list) or not ids or any(
+                not isinstance(key, str) or key not in checks
+                or checks[key].get('applicable') is not True for key in ids):
+            errors.append(role + ': 文档检查须引用适用检查项')
+            continue
+        if not {'A', 'B'}.issubset({checks[key].get('group') for key in ids}):
+            errors.append(role + ': 缺内容/形式检查映射')
+    if len(locations) == 2:
+        if locations['rules'] == locations['examples']:
+            errors.append('规则与示例不能共用同一文档根')
+        if contract.get('separate_document_files') is True and locations['rules'][0] == locations['examples'][0]:
+            errors.append('本次要求规则与示例位于不同Figma文件')
+    return errors
 
 
 def validate_online_execution(checks, results):

@@ -1,6 +1,6 @@
 # 自带程序与外部工具
 
-本目录随 Skill 安装，当前只提供证据记录校验和它的测试；没有直接连接或修改 Figma 的程序。
+本目录随 Skill 安装，提供证据记录校验及其测试；预算实验已暂停；没有直接连接或修改 Figma 的程序。
 
 | 内容 | 职责 | 不证明什么 |
 | --- | --- | --- |
@@ -18,3 +18,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 校验器参数与退出状态见 [证据记录](../references/task-evidence.md#收尾)。真实 Figma 操作按 [平台能力核对](../references/platform-compatibility.md#操作规范与能力映射) 加载当前平台的操作规范；有 `figma-use`、`figma-generate-library` 时按任务读取。操作后由 Agent 独立读取最终产物，不能用写入参数冒充读回结果。
 
 Figma 模板和库资产保留在 Figma；本 Skill 保存使用要求与来源指引。任务记录保留在工作区，不写进程序或安装副本。本次结构整理没有新增自动修图标、自动补状态或自动验收能力；后续工具需按真实失败案例另行验证。
+
+## 已暂停的实验草稿
+
+`validation_guard.py`及其测试保留为未启用的历史实验，不属于当前组件流程，不要求初始化账本、预留名额或先执行门禁。当前仍使用`check_evidence.py`核对验收记录；它不代替真实交付检查。

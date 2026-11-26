@@ -2,7 +2,7 @@
 
 只在任务要求 Markdown 专文时读取；Figma 画布任务不额外生成专文。
 
-写入已确认的组件文档维护目录，推荐相对结构为 `references/components/<稳定英文名>.md`；这是产物目录，不默认指向本 Skill 安装目录。按 [权威资源定位](platform-compatibility.md#资源与产物位置) 找到并更新组件索引。专文是给 AI 读的事实与规则，不是给画布看的排版件，因此不套用画布的模板锁定、Preview 容器、Footer 对齐轴与同倍率截图要求。
+写入已确认的组件文档维护目录，推荐相对结构为 `references/components/<稳定英文名>.md`；这是产物目录，不默认指向本 Skill 安装目录。按 [权威资源定位](platform-compatibility.md#资源与产物位置) 找到并更新组件索引。专文是给 AI 读的事实与规则，不是给画布看的排版件，因此不套用画布的模板锁定、Preview 容器、Footer 对齐轴与 Button 模板逐角色对照要求。
 
 专文固定六段，缺项写明原因不留空：
 
