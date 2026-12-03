@@ -38,6 +38,8 @@
 
 ## 记录与状态定义
 
+内部模块是同一 Skill 的职责分工，输入输出及接收/退回格式见 [模块职责与交接](module-handoff.md)。共用本任务的 contract/report，不新增交付物或另一套完成标准；总入口保留原范围和总清单，模块成果只关闭已有证据支持的对应检查，不能自行关闭整体任务。
+
 contract.json 是锁定范围、源清单和检查预期的任务记录；report.json 是独立读回的结果和证据引用。component-documentation 表示资产矩阵、规则和示例的设计交付类型，document_roots 定位 assets/rules/examples 三份交付根；business-cases 表示真实业务案例类型，business_scenarios 保存逐场景来源、元素、关系和检查映射；它们不是额外交付画板或外部技能。
 
 整组件档必须保留两端适用检查并声明两种交付类型；用户明确排除业务案例时保存原文，报告相应范围，不称无限定的整组件验收。设计文档档无业务案例制作时只声明 component-documentation；新增/实质修改业务案例，或把已有案例列为本次真实业务验收成果时，必须同时声明 business-cases 及对应端检查；纯排版调整不产生新的来源结论。未验证的历史业务内容不借此自动通过。局部修复以 task_mode=local 登记受影响节点及检查，单改 Rules、Examples 或资产节点不声明代表整套三份产物的 component-documentation，也不要求 document_roots；涉及业务制作或验收时仍声明 business-cases。原完整任务拆批执行时保留 design/full 档位及三根总清单，不能靠 local 绕过漏项检查。尚未找到场景或创建节点时保持待完成，不填假 ID。

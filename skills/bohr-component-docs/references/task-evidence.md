@@ -4,6 +4,8 @@
 
 档位按 [交付细则](delivery-contract.md) 执行；无业务修改的设计文档任务可保留两端不适用理由，整组件阶段交付不得删除原本适用的端侧项。记录状态与实际验收分别报告。
 
+模块职责和阶段交接按 [模块交接](module-handoff.md) 执行，直接引用本文件的 contract/report、检查 ID、实际目标与当前版本，不增加平行台账或 schema 必填字段。单模块可合并记录；交接不能改变原请求档位、三根总清单或适用检查。模块只报自己的分项成果，由总入口汇总；现有校验器不自动核验模块接收决定。
+
 ## 生成前
 
 完整 Figma 组件文档先按 [交付标准](delivery-standard.md) 声明 `component-documentation` 及 `document_roots`，定位 assets/rules/examples 三份产物并分别关联检查项；明确跨文件要求另记 `separate_document_files: true`。纯局部修复使用 task_mode=local，只登记受影响节点与检查，不声明代表整套产物的 component-documentation，不要求 document_roots；原完整任务分批不因此改为 local 或删除三根。
@@ -86,11 +88,11 @@
 {
   "task_mode": "local",
   "request_basis": {"text": "用户实际原文", "locator": "可定位对话引用", "requested_mode": "local"},
-  "scope": "指定组件基础示例；Web与桌面案例分别取源",
+  "scope": "指定组件基础示例的局部布局修复；无业务场景制作、实质修改或真实性验收",
   "references": [
     {"role": "visual", "locator": "file/node"},
     {"role": "capability", "locator": "file/node"},
-    {"role": "online", "locator": "Web入口及桌面入口"}
+    {"role": "online", "reason": "本次仅局部布局修复，无业务改动或真实性验收"}
   ],
   "checks": [
     {"id": "example-light-composition", "group": "C", "subject": "源案例节点/Light", "applicable": true, "expected": {"composition": "完整组件", "gap": 4}, "method": "equal", "evidence_kind": "raw-design"}

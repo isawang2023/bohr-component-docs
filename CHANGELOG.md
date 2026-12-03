@@ -35,3 +35,11 @@
 - 涉及文件：skills/bohr-component-docs/references/source-and-triage.md, skills/bohr-component-docs/references/bohrium-button-template.md, skills/bohr-component-docs/references/page-completeness.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/validation/icon-validation-cases.md, skills/bohr-component-docs/validation/platform-cases.md, skills/bohr-component-docs/validation/history/validation-composer-2026-10-29.md, skills/bohr-component-docs/validation/history/skill-improvements-2026-10-29.md, README.md, CHANGELOG.md；CHANGELOG.md
 - 验证：34份Markdown筛查，96个相对文件链接可达，quick_validate与差异格式检查通过；84项程序测试通过；未执行真实Figma及跨端验收
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-03T12:22:07+08:00｜明确组件Skill内部模块职责与统一交接
+
+- 改动：明确组件Skill内部模块职责与统一交接
+- 原因：保留单一总入口，复用contract/report交接当前版本、产物、证据和缺口，防止模块局部成功冒充整体完成及漏交错交；修正局部示例和人工审核适用边界
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/module-handoff.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/examples/local-repair.md, skills/bohr-component-docs/references/examples/document-and-full-records.md, skills/bohr-component-docs/validation/README.md, skills/bohr-component-docs/validation/module-handoff-cases.md；CHANGELOG.md
+- 验证：84项程序测试通过；quick_validate、121个相对链接及28个锚点、差异格式检查通过；独立只读三场景与修正后复核通过；三项硬门槛正文逐字未变，校验器和共享验收未改；安装副本摘要未变；未重跑真实Figma、端侧或宿主加载，不沿用旧版真实回归为本版通过
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
