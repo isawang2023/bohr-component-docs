@@ -15,3 +15,23 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/document-template.md, skills/bohr-component-docs/references/examples/document-and-full-records.md, skills/bohr-component-docs/references/examples/local-repair.md, skills/bohr-component-docs/references/examples/minimal-record.md, skills/bohr-component-docs/references/examples/synthetic/design/contract.json, skills/bohr-component-docs/references/examples/synthetic/design/expected-record-check.json, skills/bohr-component-docs/references/examples/synthetic/design/report.json, skills/bohr-component-docs/references/examples/synthetic/design/synthetic.txt, skills/bohr-component-docs/references/examples/synthetic/full/contract.json, skills/bohr-component-docs/references/examples/synthetic/full/expected-record-check.json, skills/bohr-component-docs/references/examples/synthetic/full/report.json, skills/bohr-component-docs/references/examples/synthetic/full/synthetic.txt, skills/bohr-component-docs/references/no-screenshot-review.md, skills/bohr-component-docs/references/platform-compatibility.md, skills/bohr-component-docs/references/scenario-evidence.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/scripts/README.md, skills/bohr-component-docs/scripts/check_evidence.py, skills/bohr-component-docs/scripts/test_check_evidence.py, skills/bohr-component-docs/scripts/test_delivery_manifest.py, skills/bohr-component-docs/scripts/test_package_contract.py, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：84项程序测试通过；Skill结构、全文文件及锚点引用、局部JSON示例检查通过；历史局部记录和设计/整组件两套合成正常记录复验退出0，历史未完成设计/整组件记录仍退出1；本次未操作Figma或重跑真实任务，后两档完整真实成功路径仍未验证；安装副本未变
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-03｜组件 Skill 措辞与历史结论复核
+
+- 范围：筛查当前包及README共34份Markdown，修正9份文档；未修改Figma、组件进度结论、校验器或另一设计语言Skill。
+- README：与现行三类正式产物对齐；Rules仅作英文忠实译文，Web/Desktop案例并入Examples，验收日志留本地；按局部/设计文档/整组件分别表述完成，历史兼容性证据不提升为当前版本通过。
+- 定位与抽取：撤回“旧ID全部失效”；NULL不等于删除，组合缺项不自动等于缺陷；状态名不自动确定Disabled显隐或Completed计数业务契约。源修复已有授权时按范围执行，安装副本仅在另获同步授权时更新。
+- 模板与主题：Button规则页Regular/1与示例页Light/0.6分别核对，不混用角色；历史字体和主题集合数量不当作永久现状。Examples的成对主题不扩展为Rules或资产矩阵的无条件要求。
+- 历史报告：保留2026-10-29原文并增加优先纠正说明。端侧未验证不能因填写对照表而通过，“近似”不证明模板一致，垂直排列不证明长文测试，缺可定位观察证据的视觉结论不能沿用。历史图标豁免、Rules扩写及画布维护表建议不适用现行规则。
+- 回归题：通过限定到所测来源/绑定等分项；截图为获准时的辅助证据，缺决定性证据仍未验证；39项测试为旧版本数量，以当前实际执行数为准。
+- 并发处理：开始时存在26份草稿文件，本任务未修改或提交它们。执行期间另一笔本地提交f36143c收录草稿并调整入口与验收；已读取该提交及最新入口，本次在其上仅提交9份原本干净文件的措辞修正与本日志。
+- 本轮检查：quick_validate通过，96个相对文件链接可达，本轮差异git diff --check通过；当前工作树84项程序测试通过。仅为包/文档及合成记录程序检查，不是模型独立执行、Figma、跨端或当前整组件验收。
+- 未推送GitHub，未同步安装副本或Obsidian；没有新的实际组件验收结果。
+
+## 2026-12-03T10:46:13+08:00｜修正组件 Skill 文档冲突与历史验收措辞
+
+- 改动：修正组件 Skill 文档冲突与历史验收措辞
+- 原因：统一Rules与Examples边界、三类交付物、分项验证和历史证据范围；保留另一任务草稿及其提交
+- 涉及文件：skills/bohr-component-docs/references/source-and-triage.md, skills/bohr-component-docs/references/bohrium-button-template.md, skills/bohr-component-docs/references/page-completeness.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/validation/icon-validation-cases.md, skills/bohr-component-docs/validation/platform-cases.md, skills/bohr-component-docs/validation/history/validation-composer-2026-10-29.md, skills/bohr-component-docs/validation/history/skill-improvements-2026-10-29.md, README.md, CHANGELOG.md；CHANGELOG.md
+- 验证：34份Markdown筛查，96个相对文件链接可达，quick_validate与差异格式检查通过；84项程序测试通过；未执行真实Figma及跨端验收
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
