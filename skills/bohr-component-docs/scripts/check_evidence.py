@@ -35,7 +35,8 @@ def validate(contract_path, report_path):
     errors = []
     errors.extend(validate_online_execution(expected, results))
     errors.extend(validate_business_scenarios(c, expected))
-    errors.extend(validate_document_roots(c, expected))
+    errors.extend(validate_task_contract(c, expected))
+    errors.extend(validate_document_roots(c, expected, results))
     if not c.get("scope"):
         errors.append("缺任务范围")
     refs = c.get("references", [])
@@ -109,37 +110,80 @@ def validate(contract_path, report_path):
             "checked_items": len(expected), "component_acceptance": "需结合实际证据人工判定"}
 
 
-def validate_document_roots(contract, checks):
-    """Check declared deliverable locations, not actual canvas separation."""
+def validate_task_contract(contract, checks):
+    """Enforce declared scope; cannot authenticate the user's actual request."""
+    modes = {"local", "design", "full"}
+    errors = []
+    mode = contract.get("task_mode")
+    basis = contract.get("request_basis")
+    if mode not in modes:
+        errors.append("缺有效task_mode: local/design/full")
+    if not isinstance(basis, dict) or basis.get("requested_mode") not in modes or any(
+            not isinstance(basis.get(k), str) or not basis[k].strip() for k in ("text", "locator")):
+        errors.append("缺用户原请求request_basis及requested_mode")
+    elif basis["requested_mode"] != mode:
+        change = contract.get("scope_change")
+        if (not isinstance(change, dict) or change.get("from") != basis["requested_mode"]
+                or change.get("to") != mode or any(not isinstance(change.get(k), str)
+                or not change[k].strip() for k in ("text", "locator", "approved_by", "date"))):
+            errors.append("变更档位缺可追溯用户scope_change")
+    deliverables = contract.get("deliverables", [])
+    if not isinstance(deliverables, list):
+        return errors + ["deliverables必须为列表"]
+    if mode in ("design", "full") and "component-documentation" not in deliverables:
+        errors.append("设计文档/整组件档不得省略component-documentation")
+    if mode == "full":
+        if "business-cases" not in deliverables:
+            errors.append("整组件档不得省略business-cases")
+        for platform in ("Web", "Desktop"):
+            rows = [c for c in checks.values() if c.get("group") == "D" and c.get("platform") == platform]
+            if not rows or any(c.get("applicable") is not True for c in rows):
+                errors.append("整组件档" + platform + "不得改为不适用")
+        scenarios = contract.get("business_scenarios", [])
+        platforms = {x.get("platform") for x in scenarios if isinstance(x, dict)} if isinstance(scenarios, list) else set()
+        if not {"Web", "Desktop"}.issubset(platforms):
+            errors.append("整组件档缺两端独立business_scenarios")
+    return errors
+
+
+def validate_document_roots(contract, checks, results):
+    """Require three separately mapped roots; real ownership needs readback."""
     if 'component-documentation' not in contract.get('deliverables', []):
         return []
     roots = contract.get('document_roots')
     if not isinstance(roots, dict):
-        return ['完整组件文档缺document_roots']
-    errors, locations = [], {}
-    for role in ('rules', 'examples'):
+        return ['组件文档缺document_roots']
+    errors, locations, used_checks = [], {}, set()
+    for role, groups in (("assets", {"A", "C"}), ("rules", {"A", "B"}), ("examples", {"A", "B", "C"})):
         root = roots.get(role)
         if not isinstance(root, dict):
-            errors.append(role + ': 缺独立文档定位')
+            errors.append(role + ': 缺独立交付定位')
             continue
-        if any(not isinstance(root.get(k), str) or not root[k].strip()
-               for k in ('file_key', 'node_id')):
+        if any(not isinstance(root.get(k), str) or not root[k].strip() for k in ('file_key', 'node_id')):
             errors.append(role + ': 缺file_key/node_id')
         else:
             locations[role] = (root['file_key'], root['node_id'])
         ids = root.get('checks')
-        if not isinstance(ids, list) or not ids or any(
-                not isinstance(key, str) or key not in checks
-                or checks[key].get('applicable') is not True for key in ids):
-            errors.append(role + ': 文档检查须引用适用检查项')
+        if (not isinstance(ids, list) or not ids or any(not isinstance(k, str) or k not in checks
+                or checks[k].get('applicable') is not True for k in ids)):
+            errors.append(role + ': 交付检查须引用适用检查项')
             continue
-        if not {'A', 'B'}.issubset({checks[key].get('group') for key in ids}):
-            errors.append(role + ': 缺内容/形式检查映射')
-    if len(locations) == 2:
-        if locations['rules'] == locations['examples']:
-            errors.append('规则与示例不能共用同一文档根')
-        if contract.get('separate_document_files') is True and locations['rules'][0] == locations['examples'][0]:
-            errors.append('本次要求规则与示例位于不同Figma文件')
+        if len(ids) != len(set(ids)) or used_checks.intersection(ids):
+            errors.append(role + ': 各交付根不能重复使用同一检查项')
+        used_checks.update(ids)
+        if not groups.issubset({checks[k].get('group') for k in ids}):
+            errors.append(role + ': 缺内容/形式或实例检查映射')
+        for key in ids:
+            if checks[key].get('document_role') != role:
+                errors.append(key + ': document_role与交付根不符')
+            actual_root = results.get(key, {}).get('target_root')
+            if not isinstance(actual_root, dict) or any(actual_root.get(k) != root.get(k) for k in ('file_key', 'node_id')):
+                errors.append(key + ': target_root与声明交付位置不符')
+    if len(set(locations.values())) != len(locations):
+        errors.append('资产、规则与示例不能共用同一交付根')
+    if (contract.get('separate_document_files') is True and 'rules' in locations and 'examples' in locations
+            and locations['rules'][0] == locations['examples'][0]):
+        errors.append('本次要求规则与示例位于不同Figma文件')
     return errors
 
 
@@ -216,6 +260,12 @@ def validate_business_scenarios(contract, checks):
             if not isinstance(scenario.get(field), str) or not scenario[field].strip():
                 errors.append(sid + ": 缺" + field)
         require_check(scenario.get("source_check"), "raw-online", sid + "/取源", "D")
+        platform = scenario.get("platform")
+        if platform not in ("Web", "Desktop"):
+            errors.append(sid + ": 无效场景platform")
+        source = checks.get(scenario.get("source_check")) if isinstance(scenario.get("source_check"), str) else None
+        if source and source.get("platform") != platform:
+            errors.append(sid + ": 场景与来源检查端侧不一致")
         require_check(scenario.get("composition_check"), "raw-design", sid + "/整体组合", "C")
         elements = scenario.get("elements")
         if not isinstance(elements, list) or not elements:

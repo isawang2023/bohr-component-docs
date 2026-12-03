@@ -4,7 +4,7 @@
 
 | 内容 | 职责 | 不证明什么 |
 | --- | --- | --- |
-| `check_evidence.py` | 核对任务范围、检查项、结果版本及证据引用 | 不认证证据真实、来源穷尽、视觉质量或业务行为 |
+| `check_evidence.py` | 核对声明档位及用户依据字段、三根独立映射、两端场景、检查项、结果版本及证据引用 | 不认证证据真实、来源穷尽、视觉质量或业务行为 |
 | `test_check_evidence.py`、`test_business_evidence.py`、`test_online_execution.py` | 使用测试数据检查校验器逻辑 | 不等于真实 Figma 或线上运行验收 |
 | 宿主提供的外部 Figma 工具 | 由 Agent 调用，读取和修改获授权的 Figma 文件 | 安装本 Skill 不会提供连接、权限或自动执行能力 |
 
@@ -22,3 +22,5 @@ Figma 模板和库资产保留在 Figma；本 Skill 保存使用要求与来源�
 ## 已暂停的实验草稿
 
 `validation_guard.py`及其测试保留为未启用的历史实验，不属于当前组件流程，不要求初始化账本、预留名额或先执行门禁。当前仍使用`check_evidence.py`核对验收记录；它不代替真实交付检查。
+
+当前记录格式及旧记录迁移见 [交付合同](../references/delivery-contract.md#当前记录格式schema_version-2)。test_package_contract.py 为本轮新增合成反例；历史预算实验仍停用。脚本不能认证用户依据真实或源清单穷尽，不能替代实际读回。

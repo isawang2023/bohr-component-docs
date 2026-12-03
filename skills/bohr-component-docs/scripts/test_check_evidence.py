@@ -15,7 +15,7 @@ class EvidenceTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.raw = self.root / "synthetic.txt"
         self.raw.write_text("synthetic fixture, not production evidence")
-        self.contract = {"scope": "synthetic comparison", "references": [
+        self.contract = {"task_mode": "local", "request_basis": {"text": "synthetic request", "locator": "synthetic://request", "requested_mode": "local"}, "scope": "synthetic comparison", "references": [
             {"role": r, "locator": "synthetic"} for r in ("visual", "capability", "online")],
             "checks": [{"id": g, "group": g, "subject": "synthetic source", "applicable": True,
                         "expected": {"component": "whole", "state": "open", "gap": 4},
