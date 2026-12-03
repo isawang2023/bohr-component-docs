@@ -58,3 +58,7 @@ python3 <skill目录>/scripts/check_evidence.py <任务目录>/contract.json <�
 程序输出和真实退出码另存；不把程序本身“通过”塞入其输入。退出 0 仅代表记录检查通过；实际组件结果仍取决于以上真实证据。完整文档还需 assets/rules/examples 三根 document_roots、独立检查 ID、document_role、target_root 及逐根检查；业务案例还需 business_scenarios 和独立端侧执行记录，见 ../task-evidence.md。
 
 完整设计文档与整组件的自包含结构示例见 [两档记录示例](document-and-full-records.md)。
+
+## 当前安全记录补充
+
+以上contract/report还需按 [问题与保护证据](../issue-and-protection.md) 声明assurance_version=1，保存逐字段前后基线、统一问题快照及dispositions后运行现行CLI。无此补充的示意不是当前完整通过样例。局部只保护受影响范围；相关人工问题修复后仍须对应版本复核，范围外旧问题不关闭。可运行的合成记录见synthetic/design与synthetic/full，其数据不是实际交付证据。

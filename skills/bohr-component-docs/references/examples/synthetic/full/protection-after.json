@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    {
+      "id": "synthetic-file/protected-source",
+      "fields": {
+        "characters": "Synthetic source",
+        "parent": "synthetic-page"
+      }
+    }
+  ]
+}

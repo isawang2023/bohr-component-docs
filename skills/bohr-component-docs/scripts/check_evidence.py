@@ -26,13 +26,18 @@ def index(rows):
     return result
 
 
-def validate(contract_path, report_path):
+def validate(contract_path, report_path, require_assurance=True):
     c = json.loads(contract_path.read_text())
     r = json.loads(report_path.read_text())
     if not isinstance(c, dict) or not isinstance(r, dict):
         raise ValueError("输入必须为对象")
     expected, results = index(c.get("checks")), index(r.get("checks"))
     errors = []
+    if require_assurance or c.get("assurance_version") is not None:
+        from task_assurance import validate_assurance
+        if c.get("assurance_version") != 1:
+            errors.append("assurance: 缺当前assurance_version=1；旧记录不代表新流程完成")
+        errors.extend(validate_assurance(c, r, report_path))
     errors.extend(validate_online_execution(expected, results))
     errors.extend(validate_business_scenarios(c, expected))
     errors.extend(validate_task_contract(c, expected))
@@ -302,7 +307,7 @@ def main():
     try:
         if len(sys.argv) != 3:
             raise ValueError("用法: check_evidence.py contract.json report.json")
-        result = validate(Path(sys.argv[1]), Path(sys.argv[2]))
+        result = validate(Path(sys.argv[1]), Path(sys.argv[2]), require_assurance=True)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(json.dumps({"record_check": "输入无效", "error": str(exc)}, ensure_ascii=False))
         return 2
