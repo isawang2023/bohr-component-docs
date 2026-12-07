@@ -28,3 +28,7 @@ Figma 模板和库资产保留在 Figma；本 Skill 保存使用要求与来源�
 ## 当前安全记录
 
 新任务须保存assurance_version=1及report.assurance，见 [问题与保护证据](../references/issue-and-protection.md)。CLI始终检查，不提供跳过开关。`task_assurance.py`仅核对本地记录；不能认证人工身份、工具真实性或自动豁免布局变化。Python validate默认执行相同安全检查；显式require_assurance=False只供历史单元测试，不能代表当前完整流程通过。新增test_task_assurance.py验证仅摘要、字段漏读、隐藏几何漂移、问题漏处置、人工自批、版本过期与局部范围边界。
+
+## 派生布局分类
+
+`derived_layout.py`仅校验写前登记的hidden-centered-x和intrinsic-text-size两种模型；输入、关联E证据和限制见 [派生判定](../references/derived-layout.md)。`test_derived_protection.py`包含有据重算、任意/可见漂移、文字/样式/引用变化、隐藏状态/父链、多个布局子项、测量缺失/过期/复用及溢出等合成正反例。check-result.protection_analysis保留已分类差异，不把通过改写为无变化。

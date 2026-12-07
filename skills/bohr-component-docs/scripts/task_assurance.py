@@ -3,7 +3,7 @@ import hashlib
 import json
 
 
-def validate_assurance(contract, report, report_path):
+def validate_assurance(contract, report, report_path, analysis=None):
     errors = []
     def fail(message):
         errors.append('assurance: ' + message)
@@ -26,6 +26,8 @@ def validate_assurance(contract, report, report_path):
     checks = {x['id']: x for x in contract['checks']}
     results = {x['id']: x for x in report['checks']}
     protection = any(x.get('group') == 'P' and x.get('applicable') is True for x in checks.values())
+    if not protection and contract.get("derived_layout"):
+        fail("派生布局策略要求P适用，不能用不适用隐藏保护检查")
     if protection:
         scope = contract.get('protection_scope')
         if not isinstance(scope, list) or not scope:
@@ -43,6 +45,15 @@ def validate_assurance(contract, report, report_path):
                 if n['id'] in by_id: fail('重复保护节点: ' + n['id'])
                 by_id[n['id']] = n['fields']
             maps.append(by_id)
+        from derived_layout import evaluate
+        derived, derived_errors = evaluate(contract, report, maps, load)
+        for error in derived_errors: fail("派生布局: " + error)
+        if analysis is not None:
+            analysis['derived_changes'] = [
+                {'id': ident, 'field': field, 'before': maps[0][ident][field], 'after': maps[1][ident][field]}
+                for ident, field in sorted(derived)
+                if maps[0][ident][field] != maps[1][ident][field]]
+            analysis['note'] = '受证派生变化仍保留原始前后值；不代表完全无变化或自动通过模板/视觉验收'
         declared = set()
         for item in scope:
             if not isinstance(item, dict) or not item.get('id') or not isinstance(item.get('fields'), list) or not item['fields']:
@@ -55,12 +66,12 @@ def validate_assurance(contract, report, report_path):
                     fail('无效保护字段名'); continue
                 if any(field not in m.get(ident, {}) for m in maps):
                     fail('保护字段覆盖不全: ' + ident + '.' + field)
-                elif maps[0][ident][field] != maps[1][ident][field]:
+                elif maps[0][ident][field] != maps[1][ident][field] and (ident,field) not in derived:
                     fail('保护差异未通过: ' + ident + '.' + field)
         if any(set(m) != declared for m in maps):
             fail('保护节点覆盖与锁定清单不同')
         for ident in declared:
-            if ident in maps[0] and ident in maps[1] and maps[0][ident] != maps[1][ident]:
+            if ident in maps[0] and ident in maps[1] and any(maps[0][ident].get(k) != maps[1][ident].get(k) or (k in maps[0][ident]) != (k in maps[1][ident]) for k in (maps[0][ident].keys() | maps[1][ident].keys()) if (ident,k) not in derived):
                 # Extra saved fields also count: a caller cannot hide a change by omitting its field name.
                 fail('保护节点实际字段有差异: ' + ident)
     ledger = load(a.get('ledger'))

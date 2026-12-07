@@ -1,0 +1,17 @@
+{
+  "record_check": "通过",
+  "errors": [],
+  "checked_items": 9,
+  "protection_analysis": {
+    "derived_changes": [
+      {
+        "id": "glyph",
+        "field": "x",
+        "before": 4,
+        "after": 4.5
+      }
+    ],
+    "note": "受证派生变化仍保留原始前后值；不代表完全无变化或自动通过模板/视觉验收"
+  },
+  "component_acceptance": "需结合实际证据人工判定"
+}

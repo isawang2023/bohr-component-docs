@@ -24,3 +24,5 @@
 ## 当前安全记录补充
 
 以上contract/report还需按 [问题与保护证据](../issue-and-protection.md) 声明assurance_version=1，保存逐字段前后基线、统一问题快照及dispositions后运行现行CLI。无此补充的示意不是当前完整通过样例。局部只保护受影响范围；相关人工问题修复后仍须对应版本复核，范围外旧问题不关闭。可运行的合成记录见synthetic/design与synthetic/full，其数据不是实际交付证据。
+
+派生布局策略不是默认必填，也不扩大本例任务范围。出现计算读数变化时按 [派生判定](../derived-layout.md) 写前登记；未取得模型所需字段或独立测量则保留失败，不能删除保护字段或沿用旧版通过。可运行的正反例在scripts/test_derived_protection.py（合成输入，不是真实运行）。

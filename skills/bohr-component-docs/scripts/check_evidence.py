@@ -33,11 +33,12 @@ def validate(contract_path, report_path, require_assurance=True):
         raise ValueError("输入必须为对象")
     expected, results = index(c.get("checks")), index(r.get("checks"))
     errors = []
+    protection_analysis = {}
     if require_assurance or c.get("assurance_version") is not None:
         from task_assurance import validate_assurance
         if c.get("assurance_version") != 1:
             errors.append("assurance: 缺当前assurance_version=1；旧记录不代表新流程完成")
-        errors.extend(validate_assurance(c, r, report_path))
+        errors.extend(validate_assurance(c, r, report_path, protection_analysis))
     errors.extend(validate_online_execution(expected, results))
     errors.extend(validate_business_scenarios(c, expected))
     errors.extend(validate_task_contract(c, expected))
@@ -112,7 +113,7 @@ def validate(contract_path, report_path, require_assurance=True):
         if not matched:
             errors.append(key + ": 原始证据类型不匹配")
     return {"record_check": "未通过" if errors else "通过", "errors": errors,
-            "checked_items": len(expected), "component_acceptance": "需结合实际证据人工判定"}
+            "checked_items": len(expected), "protection_analysis": protection_analysis, "component_acceptance": "需结合实际证据人工判定"}
 
 
 def validate_task_contract(contract, checks):

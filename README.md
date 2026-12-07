@@ -209,3 +209,7 @@ python3 skills/bohr-component-docs/scripts/check_evidence.py path/to/contract.js
 - [Skill 验证方案](skills/bohr-component-docs/references/validation-plan.md)
 
 本 Skill 从 Bohr-Design 迁入，后续组件 Skill 更新以本仓库为准；设计语言 Skill 由 [Bohr-Design](https://github.com/isawang2023/Bohr-Design) 独立维护。本说明介绍使用方法和预期产物，不表示任何具体组件已完成验收。
+
+## 派生布局保护记录
+
+保护默认逐字段严格比较；仅对写前登记、证据完整且符合 [派生布局模型](skills/bohr-component-docs/references/derived-layout.md) 的字段分类通过。两类可运行合成示例在references/examples/synthetic/derived-hidden与derived-size；原始差异仍保留。此能力只核对记录，不认证测量、渲染或E验收真实性，也不替代三项交付门槛。旧真实回归不自动升级为本版通过。

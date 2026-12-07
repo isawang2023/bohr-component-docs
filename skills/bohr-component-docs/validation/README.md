@@ -12,3 +12,5 @@
 - [模块交接回归题](module-handoff-cases.md)：同一 Skill 的职责分工、证据版本、部分接收和缺项回流；只读推演不证明真实 Figma 运行通过。
 
 - 问题闭环与逐字段证据：`scripts/test_task_assurance.py`为合成正反例；真实历史失败及当前未解问题留工作区统一问题台账，不混入可发布包。机制与人工反馈统一登记不等于已自动阻止所有交付错误。
+
+- [派生保护回归](derived-layout-cases.md)：`scripts/test_derived_protection.py`。合成验证两种有证据派生路径与严格拒绝路径；不沿用历史Figma回归为本版通过。最新真实三档、人工审核及宿主加载须另证。
