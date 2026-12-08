@@ -1,7 +1,7 @@
 {
   "record_check": "通过",
   "errors": [],
-  "checked_items": 16,
+  "checked_items": 18,
   "protection_analysis": {
     "derived_changes": [],
     "note": "受证派生变化仍保留原始前后值；不代表完全无变化或自动通过模板/视觉验收"

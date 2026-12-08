@@ -2,8 +2,8 @@
 
 以下均为明确标注的合成数据，只演示完整可运行结构，绝不是真实业务或 Figma 证据。不能复制“已通过”或 synthetic:// 定位到真实任务。
 
-- [设计文档 contract](synthetic/design/contract.json) 与 [report](synthetic/design/report.json)：task_mode=design，三个独立交付根；各根独立检查及 target_root。该示例无业务改动或验收，两端均保留检查项并注明不适用依据，不要求无关访问。
-- [整组件 contract](synthetic/full/contract.json) 与 [report](synthetic/full/report.json)：task_mode=full，三根文档及 business-cases，Web/Desktop 两个独立场景，分别映射对应 D 项。
+- [设计文档 contract](synthetic/design/contract.json) 与 [report](synthetic/design/report.json)：task_mode=design，四个独立交付根；各根独立检查及 target_root。该示例无业务改动或验收，两端均保留检查项并注明不适用依据，不要求无关访问。
+- [整组件 contract](synthetic/full/contract.json) 与 [report](synthetic/full/report.json)：task_mode=full，四根文档及 business-cases，Web/Desktop 两个独立场景，分别映射对应 D 项。
 
 每套目录含 synthetic.txt 作为合成输入及 expected-record-check.json 预期。可运行 `python3 <skill目录>/scripts/check_evidence.py <示例目录>/contract.json <示例目录>/report.json`；这只验证样例结构可被程序接受。真实任务用真实请求、目标、独立读回及原始观察替换，重新计算摘要，不把示例当验收结果。
 
@@ -17,7 +17,7 @@
 | --- | --- |
 | 规则翻译 → 统一验收：产物已到 r2，但读回仍是 r1 | 保留制作成果，退回当前版本通过声明；由规则翻译/模板与示例按受影响内容补读或修复，再独立复验。仅有影响分析、摘要核对和复用依据时复用未受影响项 |
 | 业务取源 → 模板与示例：Web 有有效观察，Desktop 有真实失败记录 | 接收 Web 来源及 Desktop 失败记录，制作有据的 Web 完整片段；Desktop 保持未验证并携恢复条件接续，不能以接收记录代替该端通过 |
-| 各模块 → 总入口：Rules/Examples 已制作，但资产缺定位或检查未齐 | 不关闭三份文档或整组件；资产缺项回资产与状态模块，保留原 full 档与三根清单。不能为了结束任务改成 local，也不能以另一份文档补缺 |
+| 各模块 → 总入口：Rules/Examples 已制作，但资产缺定位或检查未齐 | 不关闭三份文档或整组件；资产缺项回资产与状态模块，保留原 full 档与四根清单。不能为了结束任务改成 local，也不能以另一份文档补缺 |
 
 只有三份设计交付物的全部适用实际检查通过，才可报告设计文档完成；整体还缺端侧或按工作区要求适用的人工审核时，单列保留。模块间交接不会发布、安装或代替人工批准。对应可复用回归题见 [模块交接回归](../../validation/module-handoff-cases.md)。
 

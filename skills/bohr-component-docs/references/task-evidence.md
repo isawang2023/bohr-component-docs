@@ -4,13 +4,13 @@
 
 档位按 [交付细则](delivery-contract.md) 执行；无业务修改的设计文档任务可保留两端不适用理由，整组件阶段交付不得删除原本适用的端侧项。记录状态与实际验收分别报告。
 
-模块职责和阶段交接按 [模块交接](module-handoff.md) 执行，直接引用本文件的 contract/report、检查 ID、实际目标与当前版本，不增加模块专用平行验收台账或 handoff.json。单模块可合并记录；交接不能改变原请求档位、三根总清单或适用检查。模块只报自己的分项成果，由总入口汇总；现有校验器不自动核验模块接收决定。
+模块职责和阶段交接按 [模块交接](module-handoff.md) 执行，直接引用本文件的 contract/report、检查 ID、实际目标与当前版本，不增加模块专用平行验收台账或 handoff.json。单模块可合并记录；交接不能改变原请求档位、四根总清单或适用检查。模块只报自己的分项成果，由总入口汇总；现有校验器不自动核验模块接收决定。
 
 问题历史与保护字段另按 [问题与保护证据](issue-and-protection.md) 保存；统一问题台账不复制任务验收清单。新任务contract声明assurance_version=1，report引用当前安全记录。
 
 ## 生成前
 
-完整 Figma 组件文档先按 [交付标准](delivery-standard.md) 声明 `component-documentation` 及 `document_roots`，定位 assets/rules/examples 三份产物并分别关联检查项；明确跨文件要求另记 `separate_document_files: true`。纯局部修复使用 task_mode=local，只登记受影响节点与检查，不声明代表整套产物的 component-documentation，不要求 document_roots；原完整任务分批不因此改为 local 或删除三根。
+完整 Figma 组件文档先按 [交付标准](delivery-standard.md) 声明 `component-documentation` 及 `document_roots`，定位 assets/rules/examples/components 四份产物并分别关联检查项；明确跨文件要求另记 `separate_document_files: true`。纯局部修复使用 task_mode=local，只登记受影响节点与检查，不声明代表整套产物的 component-documentation，不要求 document_roots；原完整任务分批不因此改为 local 或删除四根。
 
 保存 `contract.json`：先声明 task_mode 与 request_basis，档位变更按 [当前记录格式](delivery-contract.md#当前记录格式schema_version-2) 保存 scope_change。任务范围、三类参照（视觉模板、组件能力/案例、线上来源；不适用说明原因）、参考案例/状态逐项清单和检查项。P/A/B/C/D/C1/C2/E沿用acceptance.md；每组至少一项，局部任务的无关组记不适用及理由。适用组按实际案例/状态展开，不能只留“整体检查通过”一行。每个参考案例和要求的端侧场景至少关联一个检查项。以主组件链、状态、内容区分案例，不按名称或数量替代。
 
@@ -78,7 +78,7 @@
 
 保存 `report.json`，引用contract文件的SHA-256，并填写最新产物revision及每项checked_revision。任何修改递增revision；只重新检查受影响项，未受影响项可在完成影响分析后重用，必须写明复用依据并核对文件摘要。不能无依据批量替换revision。
 
-声明 component-documentation 的整套交付中，文档根关联检查须在 contract 填 document_role，在 report 填 target_root（file_key/node_id）；三根各有独立检查 ID。纯局部任务用既有 subject/target 定位受影响节点，不为单段修复补三根或其映射字段，详见 delivery-standard.md。
+声明 component-documentation 的整套交付中，文档根关联检查须在 contract 填 document_role，在 report 填 target_root（file_key/node_id）；四根各有独立检查 ID。纯局部任务用既有 subject/target 定位受影响节点，不为单段修复补四根或其映射字段，详见 delivery-standard.md。
 
 每项结果包括id、target（真实目标节点/文档段落）、actual、status（已通过/未通过/未验证/不适用）、evidence。review通过还需decision，描述如何从证据得出结论。证据项包含path、sha256、kind、locator；路径相对report文件，指向保存的原始返回或观察记录，locator定位其中的节点/操作/字段。在线原始记录须脱敏，保留入口、端侧、日期、操作和前后状态。工具原始输出与整理说明分文件存放；禁止将自写摘要改名为原始证据。
 

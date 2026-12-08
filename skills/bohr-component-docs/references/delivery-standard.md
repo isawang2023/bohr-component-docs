@@ -12,14 +12,14 @@
 
 Web 与 Desktop 是场景来源维度，contract/report/check-result 是本地记录，均不是新增设计交付物。未要求专文不增加 Markdown 交付分母。新业务案例不抵消矩阵或基础示例缺项。
 
-设计文档档检验以上三份实际产物；业务真实性另报。整组件档必须同时完成两端取源、对应完整业务实例及全部实际验收；设计文档阶段通过不关闭整体缺口。纯局部任务只登记并检验授权范围内的真实节点及受影响项，不要求三份产物或 document_roots；单改文档段落不声明整套 component-documentation。完整任务的阶段或微批仍保留原档位及三根清单。
+设计文档档检验以上三份实际产物；业务真实性另报。整组件档必须同时完成两端取源、对应完整业务实例及全部实际验收；设计文档阶段通过不关闭整体缺口。纯局部任务只登记并检验授权范围内的真实节点及受影响项，不要求三份产物或 document_roots；单改文档段落不声明整套 component-documentation。完整任务的阶段或微批仍保留原档位及四根清单。
 
 ## 开工及收尾
 
-完整设计文档和整组件档声明 component-documentation，document_roots 必须登记 assets/rules/examples 三个不同定位。每根使用独立检查 ID，检查项 document_role 与所属根一致，结果 target_root 对应其实际 file_key/node_id。assets 至少关联 A/C；rules 至少 A/B；examples 至少 A/B/C；其余适用检查照常展开。
+完整设计文档和整组件档声明 component-documentation，document_roots 必须登记 assets/rules/examples/components 四个不同定位。每根使用独立检查 ID，检查项 document_role 与所属根一致，结果 target_root 对应其实际 file_key/node_id。assets 至少关联 A/C；rules 至少 A/B；examples 至少 A/B/C；components 至少 A/C；其余适用检查照常展开。
 
 整组件档同时声明 business-cases，business_scenarios 分别关联 Web/Desktop 的适用 D 检查。设计文档或局部业务制作、实质修改、真实业务验收追加该类型，纯排版调整不产生新来源结论。未取得真实节点或场景时保留待完成，不为校验伪造 ID。
 
-三根应分别保存 page、模板来源、内容映射及版本。脚本只核对声明和引用一致性；真实父链、mainComponent、内容及状态完整性仍须独立读回。需要规则/示例跨文件时按用户原文声明 separate_document_files，不能拿两个 Frame 冒充不同文件。
+四根应分别保存 page、模板来源、内容映射及版本。脚本只核对声明和引用一致性；真实父链、mainComponent、内容及状态完整性仍须独立读回。需要规则/示例跨文件时按用户原文声明 separate_document_files，不能拿两个 Frame 冒充不同文件。
 
 最终按 [统一验收](acceptance.md) 判定实际产物；记录检查单列。三表从同一记录生成，不新建六类交付清单或另一套完成分级。接续保留当前有效用户范围、全部未完成项、保护差异明细及恢复条件，不将互相矛盾的历史要求同时下发。

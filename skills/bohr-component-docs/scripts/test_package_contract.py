@@ -8,7 +8,7 @@ import test_business_evidence as business_fixtures
 def document_fixture(t, mode="design"):
     t.contract.update(task_mode=mode, request_basis={"text": "synthetic request", "locator": "synthetic://request", "requested_mode": mode}, deliverables=["component-documentation"])
     t.contract["document_roots"] = {}
-    for role, groups in (("assets", ("A", "C")), ("rules", ("A", "B")), ("examples", ("A", "B", "C"))):
+    for role, groups in (("assets", ("A", "C")), ("rules", ("A", "B")), ("examples", ("A", "B", "C")), ("components", ("A", "C"))):
         location = {"file_key": "synthetic-file", "node_id": role}
         ids = []
         for group in groups:

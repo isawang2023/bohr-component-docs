@@ -55,7 +55,7 @@ report.json 的完整行集如下。为避免重复，先定义适用行的形�
 python3 <skill目录>/scripts/check_evidence.py <任务目录>/contract.json <任务目录>/report.json
 ```
 
-程序输出和真实退出码另存；不把程序本身“通过”塞入其输入。退出 0 仅代表记录检查通过；实际组件结果仍取决于以上真实证据。完整文档还需 assets/rules/examples 三根 document_roots、独立检查 ID、document_role、target_root 及逐根检查；业务案例还需 business_scenarios 和独立端侧执行记录，见 ../task-evidence.md。
+程序输出和真实退出码另存；不把程序本身“通过”塞入其输入。退出 0 仅代表记录检查通过；实际组件结果仍取决于以上真实证据。完整文档还需 assets/rules/examples/components 四根 document_roots、独立检查 ID、document_role、target_root 及逐根检查；业务案例还需 business_scenarios 和独立端侧执行记录，见 ../task-evidence.md。
 
 完整设计文档与整组件的自包含结构示例见 [两档记录示例](document-and-full-records.md)。
 

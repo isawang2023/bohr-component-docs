@@ -160,7 +160,7 @@ def validate_document_roots(contract, checks, results):
     if not isinstance(roots, dict):
         return ['组件文档缺document_roots']
     errors, locations, used_checks = [], {}, set()
-    for role, groups in (("assets", {"A", "C"}), ("rules", {"A", "B"}), ("examples", {"A", "B", "C"})):
+    for role, groups in (("assets", {"A", "C"}), ("rules", {"A", "B"}), ("examples", {"A", "B", "C"}), ("components", {"A", "C"})):
         root = roots.get(role)
         if not isinstance(root, dict):
             errors.append(role + ': 缺独立交付定位')
