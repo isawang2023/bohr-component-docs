@@ -54,7 +54,23 @@ contract.json 是锁定范围、源清单和检查预期的任务记录；report
 
 每份 contract 声明 task_mode（local/design/full）、request_basis（text、locator、requested_mode）。requested_mode 保留用户原请求对应档位；执行档位不同须保存 scope_change 的 from/to/text/locator/approved_by/date。脚本检查字段及一致性，不认证批准人身份或用户原文真实性，仍须对照真实请求，不能同时篡改两处来刷通过。历史无此字段的记录保持原件，真实迁移后再检查，不默认当成局部任务。
 
-设计文档和整组件档必须声明 component-documentation，四根 assets/rules/examples/components 不同定位，各自独立检查 ID。contract 检查项的 document_role 标识所属根；report 的 target_root 给出实际 file_key/node_id，必须与对应交付根一致。此字段是读回归属的声明，不取代原始父链证据。整组件 full 必须保留两端适用 D、business-cases 以及两端独立场景映射。场景 platform 只能为 Web/Desktop，必须等于 source_check 所指 D 项的平台。
+设计文档和整组件档必须声明 component-documentation，四根 assets/rules/examples/components 不同定位，各自独立检查 ID。格式示例：
+
+```json
+{
+  "document_roots": {
+    "assets":     {"file_key": "实际文件key", "node_id": "资产根ID",  "checks": ["assets-A", "assets-C"]},
+    "rules":      {"file_key": "实际文件key", "node_id": "规则根ID",  "checks": ["rules-A", "rules-B"]},
+    "examples":   {"file_key": "实际文件key", "node_id": "示例根ID",  "checks": ["examples-A", "examples-B", "examples-C"]},
+    "components": {"file_key": "实际文件key", "node_id": "中文组件根ID", "checks": ["components-A", "components-C"]}
+  },
+  "separate_document_files": false
+}
+```
+
+每根最少关联的检查组：assets 至少 A/C，rules 至少 A/B，examples 至少 A/B/C，components 至少 A/C。目标尚未创建时记录待创建计划，不填假 ID。
+
+contract 检查项的 document_role 标识所属根；report 的 target_root 给出实际 file_key/node_id，必须与对应交付根一致。此字段是读回归属的声明，不取代原始父链证据。整组件 full 必须保留两端适用 D、business-cases 以及两端独立场景映射。场景 platform 只能为 Web/Desktop，必须等于 source_check 所指 D 项的平台。
 
 scope_change 缩小范围时只能称用户重新约定范围完成，不能沿用原整组件通过称号。记录检查通过仍不能认证源清单完整、三张证据表语义、真实节点身份或实际业务关系。
 

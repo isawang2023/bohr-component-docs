@@ -78,6 +78,51 @@ def run_codex(codex, prompt, timeout):
     return proc.stdout + proc.stderr
 
 
+GENERIC_NAMES = re.compile(
+    r'^(Column|Col|Flex|Flex Vertical|Container|Row|Div|Grid|Group|Frame|Items|Wrapper|Content|Body|Main|'
+    r'Breakpoint=.+|Size=.+|Open=.+|State=.+|Theme=.+|Light|Dark|.*Content|.*Panel|.*Bar)$'
+)
+
+
+def pick_business_block(ancestors):
+    """从祖先链挑最像业务区块的一层，跳过布局容器。"""
+    for name in ancestors[1:]:
+        n = (name or '').strip()
+        if not n or GENERIC_NAMES.match(n):
+            continue
+        if ' / ' in n or re.match(
+            r'^(Blocks|Pro Blocks|Composer|Notice|Sidebar|Dialog|Form|Table|Data Table|'
+            r'Documentation|Page|Section)', n):
+            return n
+    for name in ancestors[1:]:
+        n = (name or '').strip()
+        if n and not GENERIC_NAMES.match(n):
+            return n
+    return "(未命名区块)"
+
+
+def regroup_usage(data):
+    """按业务区块重新归组，避免被 Column/Flex 这类布局层切碎。"""
+    from collections import defaultdict
+    agg = defaultdict(lambda: {"count": 0, "nested": 0, "sample_ids": []})
+    for b in data.get("by_block", []):
+        key = (b.get("page") or "(未知页面)", pick_business_block(b.get("ancestors") or []))
+        slot = agg[key]
+        slot["count"] += b.get("count", 0)
+        if b.get("nested_in_component"):
+            slot["nested"] += b.get("count", 0)
+        if b.get("block_id") and len(slot["sample_ids"]) < 3:
+            slot["sample_ids"].append(b["block_id"])
+    rows = sorted(
+        ({"page": k[0], "block": k[1], **v} for k, v in agg.items()),
+        key=lambda r: -r["count"],
+    )
+    data["by_business_block"] = rows
+    data["note"] = (data.get("note", "") +
+                    " by_business_block 为按祖先链重新归组的结果，跳过 Column/Flex/Container 等布局层。").strip()
+    return data
+
+
 def extract_json(text):
     """从输出里抓第一个完整的 JSON 对象。"""
     start = text.find("{")
@@ -142,6 +187,9 @@ def main():
             print(text[:400], file=sys.stderr)
             failed += 1
             continue
+
+        if label == "usage":
+            data = regroup_usage(data)
 
         path = out / filename
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
