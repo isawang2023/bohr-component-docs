@@ -1,6 +1,6 @@
 ---
 name: bohr-component-docs
-description: Use when 整理、搭建、修复或验收玻尔 UI 组件及其状态、中文规则和业务示例。不用于普通翻译、整页视觉设计或推断研发实现。
+description: Use when 整理、搭建、修复或验收玻尔 UI 组件文档，产出业务规则页（Rules）、示例翻译页（Examples）与中文组件（Components）三块内容，含组件状态、属性与业务场景。不用于普通翻译、整页视觉设计或推断研发实现。
 ---
 
 # 玻尔组件

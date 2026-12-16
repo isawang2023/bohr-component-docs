@@ -6,7 +6,7 @@
 - 用户在“整理 Composer 为业务组件”中明确要求参考 Button 文档，之后反馈“样式层级还是不对”。这是当前文件的指定参照，不是对所有组件库的通用要求。
 - 2026-10-27 只读复核。以下为定位和对照基线，写入前仍需重读来源，不能把快照当永远不变。
 - [规则与案例](https://www.figma.com/design/SmWwL4eUrBlNQAG6nfWqll?node-id=28148-3064)：`28148:3064`。
-- [基础用法与示例](https://www.figma.com/design/SmWwL4eUrBlNQAG6nfWqll?node-id=28158-3150)：`28158:3150`。
+- [Button Examples / 按钮示例](https://www.figma.com/design/SmWwL4eUrBlNQAG6nfWqll?node-id=28158-3150)：`28158:3150`。
 
 ## 两种版式分别复用
 
