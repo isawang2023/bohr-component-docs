@@ -67,3 +67,11 @@
 - 涉及文件：skills/bohr-component-docs/references/rule-organization.md；skills/bohr-component-docs/SKILL.md；skills/bohr-component-docs/references/module-handoff.md；skills/bohr-component-docs/references/document-template.md；skills/bohr-component-docs/references/acceptance.md；README.md；CHANGELOG.md
 - 验证：153 项程序测试通过；结构校验 INFO=9 PASS=11 WARN=1 与改动前一致；相对链接 0 断链；新增与引用的 5 个锚点标题存在。**规则整理方法本身未经真实组件验证**，只定义口径，未拿组件跑过。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-17T12:08:57+08:00｜规则整理补五处可执行口径
+
+- 改动：rule-organization.md 补五处——自检第4条写清期望值的三类来源与差的计算；自检第6条写明维护区落点与「由谁决定」的填法；判定顺序补「用户未说明时按内容形态默认」；「控件映射/未完成」写明标记形式；组件变化同步的冲突报告写明落点。
+- 原因：空白 agent 只读该文件后的12处疑问中，5处是文件本身的缺口（另7处是指向其它文件的正常依赖）。
+- 涉及文件：skills/bohr-component-docs/references/rule-organization.md；CHANGELOG.md
+- 验证：153项程序测试通过；结构校验与改动前一致；新增引用锚点均存在。规则整理方法未用真实组件跑过。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
