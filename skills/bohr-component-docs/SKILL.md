@@ -50,7 +50,7 @@ description: Use when 整理、搭建、修复或验收玻尔 UI 组件文档，
 ## 执行流程
 
 1. **锁定范围**：先按 [问题与保护证据](references/issue-and-protection.md) 读取统一问题台账，选出本次相关防错检查；按 [交付细则](references/delivery-contract.md) 保存用户原请求及定位、原请求档位与执行档位、三类参照、正式交付清单、模板版本和适用检查。读取源清单，截断或未展开内容保持未验证；从源到目标查遗漏，从目标反查来源及错误新增。
-2. **取源与制作**：先读 [定位分流](references/source-and-triage.md) 和 [执行检查](references/execution-checks.md)，保存可逐字段比较的保护基线与原始读回，不能只存摘要。**写入前先交继承清单**：现有内容逐块给摘要与处置，只读名称不算读过内容。源组件问题登记，授权内文档问题修复，未知业务不猜。按适用门槛制作，先跑通一个代表单元。
+2. **取源与制作**：先读 [定位分流](references/source-and-triage.md) 和 [执行检查](references/execution-checks.md)，保存可逐字段比较的保护基线与原始读回，不能只存摘要。**写入前先交继承清单**：现有内容逐块给摘要与处置，只读名称不算读过内容。源组件问题登记，授权内文档问题修复，未知业务不猜。整理 Rules 时按 [规则整理](references/rule-organization.md) 的顺序与逐层取证口径执行。按适用门槛制作，先跑通一个代表单元。
 3. **独立读回与修复**：读取实际产物，不以写入参数代替。按 [统一验收](references/acceptance.md) 核对当前范围的内容、实例、模板、场景及保护；修复可执行差异，复验受影响项，未受影响有效证据可附依据复用。
 4. **记录检查与判定**：按 [任务证据](references/task-evidence.md) 保存 contract/report：设计文档、整组件档按当前格式登记四份交付根及各自检查；局部修复只登记受影响的真实对象及检查，不要求补齐四根。保存当前问题处置及人工反馈闭环记录，再运行校验器（assurance_version=1）。实际产物验收与记录完整性检查分开报告；不得为刷过校验修改真实预期、删除缺项或虚构证据。变更后复验受影响项，重新检查变更后的记录。
 5. **交付与进度**：设计文档、整组件档逐项报告三份交付物和三项门槛的适用状态；局部修复仅报告受影响对象及适用门槛，列真实缺口与接续点，更新组件索引及本地进度。集中同步遵循工作区规则，不自行发送通知。示例见 [局部修复走查](references/examples/local-repair.md) 与 [最小 contract/report](references/examples/minimal-record.md)。
@@ -63,9 +63,9 @@ description: Use when 整理、搭建、修复或验收玻尔 UI 组件文档，
 - 英文原稿、源组件、技术标识、共享依赖与用户改动受保护；文档授权不含改主组件、重命名、合并、发布或线上提交。写前基线、写后差异按 [执行检查](references/execution-checks.md) 核对；只有 [派生布局模型](references/derived-layout.md) 完整验证的字段才可分类通过。见 [图标细则](references/icon-provenance.md)。
 - 禁止截图时不截图。缺决定性证据记未验证，不以属性一致代替视觉判断，也不以结构读回代替视觉对照。
 
-## 补充场景与重跑
+## 补充与重跑
 
-用户只给某条新场景时，只处理新内容，加在“典型场景”最后；不动已有内容和人工改过的地方，冲突写到“当前需整理统一的地方”。重跑前先读人工维护台账，登记过的节点跳过。步骤与台账格式见 [内容字段](references/document-template.md#人工维护内容登记重跑保护)。
+用户只给一条新内容——Figma 节点、截图、线上观察、口述、属性变更——时只处理这一条：先按 [规则整理](references/rule-organization.md#补充与重跑) 的落点表定落到哪一层，再加在对应层最后，“整理依据”追加来源与日期；不动已有内容和人工改过的地方，冲突写到“当前需整理统一的地方”。补“典型场景”时还要分清只做记录还是作为本次业务验收成果。不重跑整块；按要求重跑时先读人工维护台账，登记过的节点跳过。台账格式见 [内容字段](references/document-template.md#人工维护内容登记重跑保护)。
 
 ## 按任务读取
 
@@ -74,6 +74,7 @@ description: Use when 整理、搭建、修复或验收玻尔 UI 组件文档，
 | 首次平台使用或能力变化 | [平台能力](references/platform-compatibility.md)；按要求加载当前平台的 Figma 操作技能 |
 | 开工先取底数 | `scripts/scan_component.py` 读组件属性与使用位置，输出 JSON；只读，不改画布 |
 | 文档布局与内容 | [文档模板](references/document-template.md)、[Button 参照](references/bohrium-button-template.md) |
+| 整理或补充业务规则页内容 | [规则整理](references/rule-organization.md)、[场景证据](references/scenario-evidence.md) | 只改 Rules 根与本地记录；业务实例仍按中文 Components 搭好再放入“典型场景”；Examples 不掺规则与案例 |
 | 状态抽取、命名、整页导航 | [组件抽取](references/component-extraction.md)、[命名](references/figma-naming.md)、[整页检查](references/page-completeness.md) |
 | 页面抽样、业务选择 | [模块抽样](references/module-sampling.md)、[公共依据](references/shared-rules.md) |
 | Markdown 专文 | [专文格式](references/markdown-output.md) |
