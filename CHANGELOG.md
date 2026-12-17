@@ -107,3 +107,11 @@
 - 涉及文件：skills/bohr-component-docs/references/rule-organization.md；CHANGELOG.md
 - 验证：153 项程序测试通过。规则整理方法仍未用真实组件跑过。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-17T15:58:31+08:00｜README 旧三类表对齐现行三块内容
+
+- 改动：README「会交付什么 → Figma 画布产物」表由旧三类（组件资产与状态展示 / 中文组件规则 / 基础用法与示例）重排为现行三块：业务规则页 Rules（通用组合规则 + 业务场景两层）、示例翻译页 Examples（英文示例页逐项翻译）、中文 Components（与英文 Components 逐项对应）；表下补“三块正式交付内容为以上三类，同在英文原稿左侧从左到右 Rules、Examples、Components；组件资产与状态矩阵另行检查，不计入这三块”。命名表补「中文 Components 根名称及标题」一行，figma-naming.md 同步补「中文 Components 根及其可见标题」规则行。
+- 原因：旧表仍写 Rules 是英文忠实译文、业务片段放 Examples、三类不含中文 Components，与 SKILL.md、delivery-standard.md 现行口径冲突；用户要求对齐。
+- 涉及文件：README.md；skills/bohr-component-docs/references/figma-naming.md；CHANGELOG.md
+- 验证：153 项程序测试通过。未做真实 Figma 验收。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

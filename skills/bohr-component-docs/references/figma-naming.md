@@ -11,6 +11,7 @@
 | 中文组件身份可见标题 | 英文组件族 / 中文名 | Checkbox / 复选框 |
 | 规则文档根 Frame 及其可见标题 | 英文组件族 Rules / 中文名规则 | Checkbox Rules / 复选框规则 |
 | 示例文档根 Frame 及其可见标题 | 英文组件族 Examples / 中文名示例 | Checkbox Examples / 复选框示例 |
+| 中文 Components 根及其可见标题 | Components / 组件（中文） | `Components / 组件（中文）` |
 | 主组件、组件集、子组件路径 | 保留库内英文技术路径，按族名和职责组织 | Checkbox；Field / Separator |
 | 变体属性、变量、样式、代码标识 | 保留原技术键和值 | Checked=No；State=Default |
 | 实例名称 | 对齐实际主组件/组件族，保留引用链；场景信息写在外层容器 | Checkbox |
