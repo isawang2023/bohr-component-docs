@@ -23,13 +23,20 @@ def build(raw, notes):
             'source mismatch')
     datetime.date.fromisoformat(notes['read_date'])
     props = raw['def']
-    axes = {}
+    axes, targets = {}, {}
     for name, p in props.items():
         default = p['defaultValue']
         if p['type'] == 'VARIANT':
             values = p['variantOptions']
             require(default in values and len(set(values)) == len(values), name)
             axes[name] = values
+        elif p['type'] == 'INSTANCE_SWAP':
+            target = raw.get('targets', {}).get(name)
+            require(isinstance(target, dict) and isinstance(default, str) and default
+                    and target.get('id') == default and target.get('type') == 'COMPONENT'
+                    and target.get('name') and target.get('key')
+                    and type(target.get('remote')) is bool, 'unresolved swap: ' + name)
+            targets[name] = target
         elif p['type'] == 'BOOLEAN':
             require(type(default) is bool, name)
         elif p['type'] == 'TEXT':
@@ -48,6 +55,10 @@ def build(raw, notes):
         c = v['control']
         require(c['id'] and c['id'] != v['id'] and c['name'] != 'Checkbox Line Align',
                 'measure the actual control, not the row or wrapper')
+        binding = (v.get('binding') or {}).get('mainComponent')
+        if binding is not None:
+            require(binding in targets and c.get('main') == targets[binding]['id'],
+                    'swap control mismatch: ' + v['id'])
         sizes.append(dict(id=v['id'], axes=a, row_px=size(v['outer']),
                           control_id=c['id'], control_px=size(c['size'])))
     total = math.prod(map(len, axes.values()))
@@ -82,12 +93,15 @@ def build(raw, notes):
             found.append(dict(instance=m['id'], main=m['main']))
         require(found, 'case not located')
         cases.append(dict(case, instances=found))
-    return dict(schema_version=1, source=dict(file_key=raw['fileKey'], page=raw['page'],
+    result = dict(schema_version=1, source=dict(file_key=raw['fileKey'], page=raw['page'],
                 component_set=raw['id'], name=raw['name'], read_date=notes['read_date']),
                 selection=notes['selection'], combinations=combinations, properties=props,
                 dimensions=sizes, constraints=notes['constraints'], cases=cases,
                 coverage=dict(expected=total, actual=len(ids), missing=missing,
                               gap_reason=notes.get('gap_reason')))
+    if targets:
+        result['swap_targets'] = targets
+    return result
 
 
 if __name__ == '__main__':

@@ -19,7 +19,8 @@
 
 先按[规则整理](rule-organization.md)取源。scan_component.py 的汇总缺少逐变体测量和实例祖先链，需要再读 Figma 节点。准备两份 UTF-8 JSON，脚本本身不连接 Figma。
 
-- source.json 提供 fileKey、page、name、id、def、variants、refs。def 是组件属性定义，当前支持 VARIANT、BOOLEAN、TEXT。variants 每项含 id、axes、outer（宽高数组）、control（id、name、size 宽高数组）。refs 每项含 id 和 matches。每个匹配项含 id、main 和 chain，按实例到祖先顺序列出 [节点 ID, 名称, 类型]，包含目标祖先。页面作为根时保留页面节点。
+- source.json 提供 fileKey、page、name、id、def、variants、refs。def 是组件属性定义，当前支持 VARIANT、BOOLEAN、TEXT、INSTANCE_SWAP。variants 每项含 id、axes、outer（宽高数组）、control（id、name、size 宽高数组）。refs 每项含 id 和 matches。每个匹配项含 id、main 和 chain，按实例到祖先顺序列出 [节点 ID, 名称, 类型]，包含目标祖先。页面作为根时保留页面节点。
+- 对于 INSTANCE_SWAP，须通过默认值 ID 查询实际主组件，并把 id、type（COMPONENT）、name、key、remote 存到 targets[完整属性名]。如果所测控件直接绑定该属性，记录变体的 binding.mainComponent 和 control.main 供交叉核对。输出的 swap_targets 只证明默认引用。推荐列表未完整读取时在约束里写明范围，禁止推断全部可用。
 - notes.json 提供 file_key、component_set、read_date（YYYY-MM-DD）、selection 和 constraints（均为 text、source 对象数组）、combinations（node、text）、cases（title、platform 为 Web 或 Desktop、node、root、source、date、status）。日期在来源说明中区分读取日与业务观察日。没有证据时组合或案例可传空数组，另记缺口。轴组合有缺失时提供 gap_reason。
 - 运行下方命令。输出文件必须尚不存在。同名组件须核对主组件 ID。混用、缺失或类型不支持时，单列原始证据待核对，禁止替换成近似变体或自动补全。重跑写入新文件后比较差异。
 

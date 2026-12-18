@@ -57,3 +57,25 @@ class Snapshot(unittest.TestCase):
         m['main'] = 'v'
         m['chain'].pop()
         self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_instance_swap(self):
+        self.raw['def']['Icon'] = dict(type='INSTANCE_SWAP', defaultValue='src')
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        self.raw['targets'] = dict(Icon=dict(id='src', type='COMPONENT', name='Source',
+                                              remote=False, key='k'))
+        self.assertEqual(build(self.raw, self.notes)['swap_targets']['Icon']['key'], 'k')
+
+    def test_wrong_swap_source(self):
+        self.raw['def']['Icon'] = dict(type='INSTANCE_SWAP', defaultValue='src')
+        for nid, kind in [('src', 'FRAME'), ('other', 'COMPONENT')]:
+            self.raw['targets'] = dict(Icon=dict(id=nid, type=kind, name='Source',
+                                                  remote=False, key='k'))
+            self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_mismatched_swap_binding(self):
+        self.raw['def']['Icon'] = dict(type='INSTANCE_SWAP', defaultValue='src')
+        self.raw['targets'] = dict(Icon=dict(id='src', type='COMPONENT', name='Source',
+                                              remote=False, key='k'))
+        self.raw['variants'][0]['binding'] = dict(mainComponent='Icon')
+        self.raw['variants'][0]['control']['main'] = 'wrong'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
