@@ -1,0 +1,98 @@
+// Figma Plugin API. Prepend "const request = <JSON>;" in the host.
+// Read one component set or the requested reference roots on one page.
+const {fileKey, page, setId, controlName, roots} = request
+if (!fileKey || (figma.fileKey && fileKey !== figma.fileKey)) throw Error("file mismatch")
+const p = await figma.getNodeByIdAsync(page)
+if (p?.type !== "PAGE") throw Error("missing page " + page)
+await figma.setCurrentPageAsync(p)
+function belongs(node) {
+  while (node && node.type !== "PAGE") node = node.parent
+  return node?.id === page
+}
+function checked(data) {
+  const bytes = encodeURIComponent(JSON.stringify(data)).replace(/%[0-9A-F]{2}/g, "_").length
+  if (bytes > 44000) throw Error("readback too large, split the read: " + bytes)
+  return data
+}
+if (roots) {
+  // Include hidden instance descendants, e.g. optional controls in table headers.
+  figma.skipInvisibleInstanceChildren = false
+  if (figma.skipInvisibleInstanceChildren) throw Error("cannot inspect hidden descendants")
+  if (!roots.length || new Set(roots).size !== roots.length) throw Error("invalid roots")
+  const refs = []
+  for (const id of roots) {
+    const root = await figma.getNodeByIdAsync(id)
+    if (!root || !belongs(root) || !("findAllWithCriteria" in root)) throw Error("invalid root " + id)
+    const nodes = root.findAllWithCriteria({types:["INSTANCE"]})
+    if (root.type === "INSTANCE") nodes.unshift(root)
+    const matches = []
+    const unresolved = []
+    for (let start = 0; start < nodes.length; start += 50) {
+      const batch = nodes.slice(start, start + 50)
+      const mains = await Promise.all(batch.map(i => i.getMainComponentAsync()))
+      batch.forEach((i, j) => {
+        const main = mains[j]
+        if (!main) { unresolved.push(i.id); return }
+        const owner = main.parent
+        if (owner?.type !== "COMPONENT_SET") return
+        if (owner.id !== setId && !(request.setKey && owner.key === request.setKey)) return
+        let a = i
+        const chain = []
+        const hidden = []
+        while (a && a.type !== "DOCUMENT") {
+          chain.push([a.id, a.name, a.type])
+          if (a.visible === false) hidden.push(a.id)
+          if (a.id === id) break
+          a = a.parent
+        }
+        if (a?.id !== id) throw Error("incomplete chain " + i.id)
+        matches.push({id:i.id, main:main.id, mainKey:main.key, setId:owner.id,
+                      setKey:owner.key, remote:owner.remote, chain, hidden})
+      })
+    }
+    refs.push({id, matches, unresolved, scanned:nodes.length})
+  }
+  return checked({fileKey, page, setId, refs})
+}
+const s = await figma.getNodeByIdAsync(setId)
+if (s?.type !== "COMPONENT_SET" || !belongs(s) || s.remote) throw Error("invalid local set")
+const def = JSON.parse(JSON.stringify(s.componentPropertyDefinitions))
+const targets = {}
+for (const [name, d] of Object.entries(def)) {
+  if (d.type !== "INSTANCE_SWAP") continue
+  const m = await figma.getNodeByIdAsync(d.defaultValue)
+  if (m?.type !== "COMPONENT") throw Error("unresolved default " + name)
+  targets[name] = {id:m.id, type:m.type, name:m.name, key:m.key, remote:m.remote}
+  if (d.preferredValues) {
+    d.preferredCount = d.preferredValues.length
+    delete d.preferredValues
+  }
+}
+const variants = await Promise.all(s.children.map(async v => {
+  if (v.type !== "COMPONENT") throw Error("unexpected child " + v.id)
+  const exact = request.controlIds?.[v.id]
+  const hits = v.findAll(n => {
+    if (exact ? n.id !== exact : n.name !== controlName) return false
+    if (!exact && request.excludeParent && n.parent?.name === request.excludeParent) return false
+    let a = n
+    while (a && a.id !== v.id) {
+      if (!a.visible) return false
+      a = a.parent
+    }
+    return a?.id === v.id
+  })
+  if (hits.length !== 1) throw Error("control ambiguous or missing " + v.id)
+  const c = hits[0]
+  if (!c) throw Error("missing control " + v.id)
+  const control = {id:c.id, name:c.name, size:[c.width,c.height]}
+  const data = {id:v.id, key:v.key, axes:v.variantProperties, outer:[v.width,v.height], control}
+  if (c.type === "INSTANCE") {
+    const m = await c.getMainComponentAsync()
+    if (!m) throw Error("missing control main " + c.id)
+    control.main = m.id
+    if (c.componentPropertyReferences?.mainComponent)
+      data.binding = {mainComponent:c.componentPropertyReferences.mainComponent}
+  }
+  return data
+}))
+return checked({fileKey, page, name:s.name, id:s.id, key:s.key, def, variants, targets, refs:[]})

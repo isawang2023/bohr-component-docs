@@ -1,6 +1,6 @@
 # 组件属性 JSON（版本 1）
 
-用于把已核对的组件资料交给设计工具或其他 Agent。每个组件集单独生成，保留原始读取和有来源的人工说明。生成成功仅表示输入满足下列结构和关系检查。业务确认、视觉验收和发布各自单独记录。
+先按[规则先行](rule-organization.md#规则先行)核对每一条设计判断，再把已核对的组件资料交给设计工具或其他 Agent。每个组件集单独生成，保留原始读取和有来源的人工说明。生成成功仅表示输入满足下列结构和关系检查。业务确认、视觉验收和发布各自单独记录。
 
 ## 输出的六类信息
 
@@ -15,9 +15,26 @@
 
 另有 schema_version、source（文件、页面、组件集、读取日期）和 coverage（轴取值组合总数、变体数、缺失组合及原因）。图层 ID 只在同一文件中解释。
 
+## 使用规则与更新
+
+- 选型、组合、约束逐条保留 status。pending 是待确认建议，observed 只说明实际读到的结构或状态，conflict 是未解决差异。不得把三者当成已批准要求。旧资料缺状态时，先查原确认记录再填写。无法确认的条目默认 pending，原文件不改。
+- 仅对有明确人工确认的规则填 confirmed 和 confirmation，附 actor（确认人）、date、scope（哪条规则、什么范围）、locator（原文位置）。先核对确认人及范围，脚本仅检查字段，不验证身份。
+- 案例沿用上表三种状态。observed 另附 entry、action、outcome 和可见实例依据，仅对本端本次操作有效。端侧业务验收仍按[场景证据](scenario-evidence.md)执行。案例不能自动升级成通用规则。
+- 六类字段始终保留。选型、约束缺少依据时用空数组，在 gaps 中以字段名为键写明原因。组合与案例缺失也要记录原因，可沿用旧资料的独立缺口记录。不要以测试说明填充选型。
+- 规则或组件变更后，用新的文件名导出并与上版比较。先核对变化涉及的规则，列出新增、变化、失效和影响。原文未变但已失去来源的规则也要列出。已经人工确认的内容不得批量改写。不得把差异清单直接同步到 Figma、飞书或安装目录。
+
+## 只读采集
+
+在获得授权的 Figma 宿主中加载[采集脚本](../scripts/read_component.js)，在脚本前加一行 `const request = <实际 JSON 对象>;`，用宿主对同一个 fileKey 执行。一次只读一个页面。不得把节点名或用户输入拼成代码，参数用 JSON 序列化。
+
+1. 取组件集。传 fileKey、page（页面 ID）、setId（本地组件集 ID）、controlName（已核实的实际控件层名）。若控件和内部图层同名，可通过 excludeParent 排除特定父层，也可用 controlIds 指定各变体实际控件 ID。缺失或多解时先查图层，不按顺序猜测。输出保存为 source.json。实例替换的推荐项只保留数量。
+2. 取引用。按页面传 fileKey、page、setId、setKey（上一步返回的 key）和 roots（选定区块 ID 列表）。每页输出单独的引用文件。返回的是所选范围，不能宣称查完所有页面。返回过大时拆分核对，缺项不得标作读全。
+3. 仅以本集 ID 或已核实的发布标识识别来源。远程引用需要组件集 key 和变体 key 均匹配，保留原主组件 ID 和本地映射 local_variant。匹配不证明内部样式版本一致。无主组件、标识冲突或重复根均须核对。每个实例的 hidden 记录从实例到所选根之间隐藏的节点。缺字段为未知，空数组仅表明这段路径未隐藏，不证明整页视觉可见。
+4. 组合规则必须有逐项实例依据。案例里的隐藏控件不能当作用户可操作的证据。若缺少对应端的真实操作，只记录设计示例及待确认状态。
+
 ## 生成
 
-先按[规则整理](rule-organization.md)取源。scan_component.py 的汇总缺少逐变体测量和实例祖先链，需要再读 Figma 节点。准备两份 UTF-8 JSON，脚本本身不连接 Figma。
+先按[规则整理](rule-organization.md)取源。scan_component.py 的汇总缺少逐变体测量和实例祖先链，需要再读 Figma 节点。准备源文件和规则说明两份 UTF-8 JSON，可另附分页面引用文件，脚本本身不连接 Figma。
 
 - source.json 提供 fileKey、page、name、id、def、variants、refs。def 是组件属性定义，当前支持 VARIANT、BOOLEAN、TEXT、INSTANCE_SWAP。variants 每项含 id、axes、outer（宽高数组）、control（id、name、size 宽高数组）。refs 每项含 id 和 matches。每个匹配项含 id、main 和 chain，按实例到祖先顺序列出 [节点 ID, 名称, 类型]，包含目标祖先。页面作为根时保留页面节点。
 - 对于 INSTANCE_SWAP，须通过默认值 ID 查询实际主组件，并把 id、type（COMPONENT）、name、key、remote 存到 targets[完整属性名]。如果所测控件直接绑定该属性，记录变体的 binding.mainComponent 和 control.main 供交叉核对。输出的 swap_targets 只证明默认引用。推荐列表未完整读取时在约束里写明范围，禁止推断全部可用。
@@ -26,4 +43,10 @@
 
 ```sh
 python3 -B scripts/component_snapshot.py source.json notes.json component.json
+```
+
+附加引用文件可重复使用 `--refs`。有上版时指定 `--compare`，标准输出为差异数组，忽略读取日期变化。对比同文件同组件集，按变体 ID 检查尺寸。规则列表按整组比较，须逐条复核。保留旧文件，命令失败时不得采用差异输出。
+
+```sh
+python3 -B scripts/component_snapshot.py source.json notes.json updated.json --refs page-a.json --refs page-b.json --compare component.json
 ```

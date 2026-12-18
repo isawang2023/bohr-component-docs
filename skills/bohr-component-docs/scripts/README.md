@@ -1,9 +1,13 @@
 # 自带程序与外部工具
 
-本目录随 Skill 安装，提供证据记录校验及其测试；预算实验已暂停；没有直接连接或修改 Figma 的程序。
+本目录提供只读采集、离线生成和证据检查。读取 Figma 需要已授权的宿主工具。预算实验已暂停。
 
 | 内容 | 职责 | 不证明什么 |
 | --- | --- | --- |
+| `scan_component.py` | 通过 Codex CLI 做初步盘点。无授权或缺工具时直接用宿主读取 | 汇总不代替逐变体测量 |
+| [read_component.js](read_component.js) | 通过 Figma 插件接口读取指定组件集或指定区块的实例来源 | 只读指定范围，不搜索整库 |
+| [component_snapshot.py](component_snapshot.py) | [生成和对比六类属性](../references/component-snapshot.md)，强制保留已有输出文件 | 不能确认业务含义或自动同步安装版 |
+| [check_layout.py](check_layout.py) | 复核首行中心、长文重排和恢复数据 | 不代替完整视觉验收 |
 | `check_evidence.py` | 核对安全记录（逐字段保护、问题处置与人工复核版本）、声明档位及用户依据字段、四根独立映射、两端场景、检查项、结果版本及证据引用 | 不认证证据真实、来源穷尽、视觉质量或业务行为 |
 | `test_check_evidence.py`、`test_business_evidence.py`、`test_online_execution.py` | 使用测试数据检查校验器逻辑 | 不等于真实 Figma 或线上运行验收 |
 | 宿主提供的外部 Figma 工具 | 由 Agent 调用，读取和修改获授权的 Figma 文件 | 安装本 Skill 不会提供连接、权限或自动执行能力 |

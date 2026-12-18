@@ -147,3 +147,11 @@
 - 涉及文件：skills/bohr-component-docs/scripts/scan_component.py, skills/bohr-component-docs/scripts/test_scan_component.py；CHANGELOG.md
 - 验证：复现启动失败后修复，178 项测试通过，含 7 项新增回归。quick_validate 通过，直接读取的 Checkbox 8 个属性及 40 个变体转换后通过本地解析检查。CLI 子进程为模拟测试，未执行嵌套联网扫描。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T16:48:29+08:00｜先核对六类组件规则，再读取、生成和对比属性 JSON
+
+- 改动：先核对六类组件规则，再读取、生成和对比属性 JSON
+- 原因：区分确认规则、待确认建议、观察和冲突。让其他会话可复用只读采集与更新流程，避免误认同名图层、遗漏隐藏控件或把远程引用错判为异源。
+- 涉及文件：README.md, skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/README.md, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/test_component_snapshot.py；CHANGELOG.md
+- 验证：入口 80 行，quick_validate 通过，40 份 Markdown 相对文件路径无缺失。192 项测试通过。实际只读采集 Checkbox、Switch、图标包装组件 40/64/10 个变体并核对原尺寸，按指定范围读取引用，导出重跑字节一致且旧文件防覆盖。未执行全库扫描、整页视觉及线上业务验收、发布或宿主加载。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

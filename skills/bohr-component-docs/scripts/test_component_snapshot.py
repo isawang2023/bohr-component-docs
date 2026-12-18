@@ -79,3 +79,115 @@ class Snapshot(unittest.TestCase):
         self.raw['variants'][0]['binding'] = dict(mainComponent='Icon')
         self.raw['variants'][0]['control']['main'] = 'wrong'
         self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def ref_batch(self):
+        self.raw['key'] = 'published'
+        self.raw['variants'][0]['key'] = 'off'
+        root = self.raw['refs'].pop()
+        root.update(scanned=1, unresolved=[])
+        root['matches'][0].update(main='remote-v', mainKey='off', setId='remote-s',
+                                  setKey='published', remote=True)
+        return dict(fileKey='f', page='elsewhere', setId='s', refs=[root])
+
+    def test_preserve_remote_reference(self):
+        batch = self.ref_batch()
+        self.notes['cases'] = [dict(platform='Desktop', node='i', root='g', source='r',
+                                    date='2026-12-18', status='pending')]
+        data = build(self.raw, self.notes, [batch])
+        m = data['cases'][0]['instances'][0]
+        self.assertEqual((m['main'], m['local_variant']), ('remote-v', 'v'))
+        self.assertEqual(data['cases'][0]['status'], 'pending')
+        self.assertEqual(data['combinations'][0]['instances'][0]['mainKey'], 'off')
+
+    def test_wrong_key_or_local_copy(self):
+        batch = self.ref_batch()
+        m = batch['refs'][0]['matches'][0]
+        for name, value in [('mainKey','other'), ('setKey','other'), ('remote',False),
+                            ('main','v')]:
+            with self.subTest(field=name):
+                old = m[name]
+                m[name] = value
+                self.assertRaises(ValueError, build, self.raw, self.notes, [batch])
+                m[name] = old
+
+    def test_reject_repeated_roots_or_unresolved(self):
+        batch = self.ref_batch()
+        self.assertRaises(ValueError, build, self.raw, self.notes, [batch, batch])
+        batch['refs'][0]['unresolved'] = ['broken']
+        self.assertRaises(ValueError, build, self.raw, self.notes, [batch])
+
+    def test_reject_wrong_batch(self):
+        batch = self.ref_batch()
+        for field in ['fileKey', 'setId']:
+            self.assertRaises(ValueError, build, self.raw, self.notes, [dict(batch, **{field:'wrong'})])
+
+    def test_chain_must_start_with_instance(self):
+        self.raw['refs'][0]['matches'][0]['chain'][0][2] = 'FRAME'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_duplicate_variant_key(self):
+        self.raw['def']['A']['variantOptions'].append('On')
+        self.raw['variants'][0]['key'] = 'copy'
+        self.raw['variants'].append(dict(self.raw['variants'][0], id='v2', axes={'A':'On'}))
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_changes_report(self):
+        from component_snapshot import compare
+        before = build(self.raw, self.notes)
+        self.notes['read_date'] = '2026-12-19'
+        self.assertEqual(compare(before, build(self.raw, self.notes)), [])
+        self.raw['variants'][0]['outer'][0] += 4
+        changes = compare(before, build(self.raw, self.notes))
+        self.assertEqual([c['field'] for c in changes], ['dimensions/v/row_px'])
+        self.assertEqual(changes[0]['before'], [100, 24])
+
+    def test_do_not_compare_unrelated_components(self):
+        from component_snapshot import compare
+        before = build(self.raw, self.notes)
+        other = dict(before, source=dict(before['source'], file_key='other'))
+        self.assertRaises(ValueError, compare, before, other)
+
+    def test_facts_without_rules_need_a_reason(self):
+        self.notes['selection'] = []
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        self.notes['gaps'] = {'selection': 'No sourced selection rule.'}
+        result = build(self.raw, self.notes)
+        self.assertEqual(result['selection'], [])
+        self.assertIn('selection', result['gaps'])
+
+    def test_confirmation_needs_provenance(self):
+        rule = self.notes['selection'][0]
+        rule['status'] = 'confirmed'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        rule['confirmation'] = dict(actor='designer', date='2026-12-18',
+                                    scope='single rule', locator='review entry 1')
+        self.assertEqual(build(self.raw, self.notes)['selection'][0]['status'], 'confirmed')
+        rule['status'] = 'pending'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_hidden_is_not_visible_evidence(self):
+        self.raw['refs'][0]['matches'][0]['hidden'] = ['i']
+        self.notes['cases'] = [dict(platform='Desktop', node='i', root='g', source='r',
+                                    date='2026-12-18', status='observed')]
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        self.notes['cases'][0]['status'] = 'pending'
+        self.assertEqual(build(self.raw, self.notes)['cases'][0]['instances'][0]['hidden'], ['i'])
+
+    def test_legacy_rule_without_status_is_not_confirmed(self):
+        self.assertEqual(build(self.raw, self.notes)['selection'][0]['status'], 'pending')
+
+    def test_observed_case_requires_action(self):
+        self.raw['refs'][0]['matches'][0]['hidden'] = []
+        case = dict(platform='Desktop', node='i', root='g', source='r',
+                    date='2026-12-18', status='observed')
+        self.notes['cases'] = [case]
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        case.update(entry='dialog', action='click', outcome='checked')
+        self.assertEqual(build(self.raw, self.notes)['cases'][0]['status'], 'observed')
+
+    def test_incomplete_batch(self):
+        for key in ['scanned', 'unresolved']:
+            self.setUp()
+            batch = self.ref_batch()
+            del batch['refs'][0][key]
+            self.assertRaises(ValueError, build, self.raw, self.notes, [batch])

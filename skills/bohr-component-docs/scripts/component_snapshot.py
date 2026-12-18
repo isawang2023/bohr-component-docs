@@ -18,7 +18,91 @@ def size(pair):
     return [round(n, 4) for n in pair]
 
 
-def build(raw, notes):
+def references(raw, batches, ids):
+    keys = {v['key']: v['id'] for v in raw['variants'] if v.get('key')}
+    if any('key' in v for v in raw['variants']):
+        require(len(keys) == len(ids), 'duplicate or missing variant key')
+    refs = {}
+    for batch in batches:
+        require(batch['fileKey'] == raw['fileKey'] and batch['setId'] == raw['id']
+                and batch['page'], 'wrong reference batch')
+        for root in batch['refs']:
+            require(root.get('unresolved') == [] and type(root.get('scanned')) is int
+                    and root['scanned'] >= len(root['matches'])
+                    and all(m.get('setId') for m in root['matches']), 'incomplete batch')
+    for root in itertools.chain(raw['refs'], *(b['refs'] for b in batches)):
+        rid, matches = root['id'], root['matches']
+        require(rid and rid not in refs and not root.get('unresolved'),
+                'duplicate or unresolved root: ' + rid)
+        require(len({m['id'] for m in matches}) == len(matches), 'duplicate instance')
+        refs[rid] = []
+        for m in matches:
+            path = [a[0] for a in m['chain']]
+            require(path and path[0] == m['id'] and m['chain'][0][2] == 'INSTANCE'
+                    and rid in path and len(set(path)) == len(path), 'invalid instance chain')
+            if 'hidden' in m:
+                require(isinstance(m['hidden'], list) and all(i in path for i in m['hidden']),
+                        'invalid hidden nodes')
+            # Legacy sources may include unrelated matches. Check their main IDs
+            # only when selected. New readbacks always include the set identity.
+            require('local_variant' not in m, 'unverified mapping')
+            if 'setId' in m:
+                require(raw.get('key') and m['setKey'] == raw['key']
+                        and m['mainKey'] in keys, 'unverified component key')
+                local = keys[m['mainKey']]
+                if m['setId'] == raw['id']:
+                    require(m['remote'] is False and local == m['main'], 'local ID mismatch')
+                else:
+                    require(m['remote'] is True and m['main'] and m['main'] not in ids,
+                            'ambiguous remote reference')
+                    m = dict(m, local_variant=local)
+            refs[rid].append(m)
+    return refs
+
+
+def compare(before, after):
+    """Compare generated files by component and variant ID, ignoring the read date."""
+    require(before['schema_version'] == after['schema_version'] == 1, 'version mismatch')
+    for field in ('file_key', 'component_set'):
+        require(before['source'][field] == after['source'][field], 'different component')
+    def index(snapshot):
+        dims = {v['id']: v for v in snapshot['dimensions']}
+        require(len(dims) == len(snapshot['dimensions']), 'duplicate variant ID')
+        src = {k: v for k, v in snapshot['source'].items() if k != 'read_date'}
+        return dict(snapshot, dimensions=dims, source=src)
+
+    changes = []
+    def walk(a, b, path):
+        if isinstance(a, dict) and isinstance(b, dict):
+            for key in sorted(set(a) | set(b)):
+                child = path + [key]
+                if key not in a or key not in b:
+                    changes.append(dict(field='/'.join(child), kind='added' if key in b else 'removed',
+                                        before=a.get(key), after=b.get(key)))
+                else:
+                    walk(a[key], b[key], child)
+        elif a != b or type(a) != type(b):
+            changes.append(dict(field='/'.join(path), kind='changed', before=a, after=b))
+    walk(index(before), index(after), [])
+    return changes
+
+
+def rule(item):
+    """Check a single rule without treating a source as approval."""
+    status = item.get('status', 'pending')
+    require(status in ('pending', 'observed', 'confirmed', 'conflict'), 'invalid rule status')
+    require(item['text'].strip(), 'empty rule')
+    if status == 'confirmed':
+        proof = item.get('confirmation')
+        require(isinstance(proof, dict) and all(isinstance(proof.get(k), str) and proof[k].strip()
+                for k in ('actor', 'date', 'scope', 'locator')), 'missing confirmation details')
+        datetime.date.fromisoformat(proof['date'])
+    else:
+        require('confirmation' not in item, 'unexpected confirmation')
+    return dict(item, status=status)
+
+
+def build(raw, notes, batches=()):
     require(raw['id'] == notes['component_set'] and raw['fileKey'] == notes['file_key'],
             'source mismatch')
     datetime.date.fromisoformat(notes['read_date'])
@@ -66,18 +150,22 @@ def build(raw, notes):
     missing = [dict(zip(axes, x)) for x in itertools.product(*axes.values()) if x not in seen]
     if missing:
         require(notes.get('gap_reason', '').strip(), 'unexplained variant gap')
+    gaps = notes.get('gaps', {})
+    require(isinstance(gaps, dict) and all(k in ('selection', 'constraints', 'combinations', 'cases')
+            and isinstance(v, str) and v.strip() for k, v in gaps.items()), 'invalid gaps')
     for k in ('selection', 'constraints'):
-        require(notes[k] and all(t['text'].strip() and t['source'].strip() for t in notes[k]), k)
-    refs = {r['id']: r['matches'] for r in raw['refs']}
+        require(isinstance(notes[k], list) and (notes[k] or k in gaps)
+                and all(t['source'].strip() for t in notes[k]), k)
+    refs = references(raw, batches, ids)
     combinations = []
     for item in notes['combinations']:
         matches = refs[item['node']]
         require(matches and item['text'].strip(), 'missing composition evidence')
         for m in matches:
             chain = m['chain']
-            require(m['main'] in ids and len(chain) > 1 and chain[0][0] == m['id']
+            require(m.get('local_variant', m['main']) in ids and len(chain) > 1 and chain[0][0] == m['id']
                     and item['node'] in [r[0] for r in chain], 'wrong ancestor or main')
-        combinations.append(dict(item, instances=matches))
+        combinations.append(dict(rule(item), instances=matches))
     cases = []
     for case in notes['cases']:
         require(case['platform'] in ('Web', 'Desktop') and case['node'] and case['source']
@@ -88,17 +176,31 @@ def build(raw, notes):
             path = [r[0] for r in m['chain']]
             if case['node'] not in path:
                 continue
-            require(m['main'] in ids and path[0] == m['id'] and case['root'] in path
+            require(m.get('local_variant', m['main']) in ids and path[0] == m['id'] and case['root'] in path
                     and path.index(case['node']) <= path.index(case['root']), 'case reference mismatch')
-            found.append(dict(instance=m['id'], main=m['main']))
+            link = dict(instance=m['id'], main=m['main'])
+            if 'hidden' in m:
+                link['hidden'] = m['hidden']
+            if 'local_variant' in m:
+                link.update(local_variant=m['local_variant'], main_key=m['mainKey'],
+                            remote_set=m['setId'], set_key=m['setKey'])
+            found.append(link)
         require(found, 'case not located')
+        if case['status'] == 'observed':
+            require(any(i.get('hidden') == [] for i in found), 'no visible case evidence')
+            require(all(isinstance(case.get(k), str) and case[k].strip()
+                        for k in ('entry', 'action', 'outcome')), 'missing operation record')
         cases.append(dict(case, instances=found))
     result = dict(schema_version=1, source=dict(file_key=raw['fileKey'], page=raw['page'],
                 component_set=raw['id'], name=raw['name'], read_date=notes['read_date']),
-                selection=notes['selection'], combinations=combinations, properties=props,
-                dimensions=sizes, constraints=notes['constraints'], cases=cases,
+                selection=[rule(x) for x in notes['selection']], combinations=combinations, properties=props,
+                dimensions=sizes, constraints=[rule(x) for x in notes['constraints']], cases=cases,
                 coverage=dict(expected=total, actual=len(ids), missing=missing,
                               gap_reason=notes.get('gap_reason')))
+    if gaps:
+        result['gaps'] = gaps
+    if raw.get('key'):
+        result['source']['key'] = raw['key']
     if targets:
         result['swap_targets'] = targets
     return result
@@ -108,11 +210,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('source', 'notes', 'output'):
         parser.add_argument(key, type=Path)
+    parser.add_argument('--refs', type=Path, action='append', default=[])
+    parser.add_argument('--compare', type=Path, help='Compare with an earlier snapshot')
     args = parser.parse_args()
     try:
-        result = build(*(json.loads(p.read_text(encoding='utf-8')) for p in (args.source, args.notes)))
+        def read(path):
+            return json.loads(path.read_text(encoding='utf-8'))
+        result = build(read(args.source), read(args.notes), [read(p) for p in args.refs])
+        if args.compare:
+            changes = compare(read(args.compare), result)
+        payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
         with args.output.open('x', encoding='utf-8') as out:
-            json.dump(result, out, ensure_ascii=False, indent=2, allow_nan=False)
-            out.write('\n')
-    except (KeyError, ValueError, TypeError, IndexError, OSError) as exc:
+            out.write(payload + '\n')
+        if args.compare:
+            print(json.dumps(changes, ensure_ascii=False, indent=2))
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError, OSError) as exc:
         parser.error(str(exc))
