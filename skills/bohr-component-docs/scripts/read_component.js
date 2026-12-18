@@ -74,7 +74,18 @@ const variants = await Promise.all(members.map(async v => {
   const axes = s.type === "COMPONENT" ? {} : v.variantProperties
   if (request.measurement === "whole") {
     if (controlName || request.controlIds) throw Error("choose one measurement")
-    return {id:v.id, key:v.key, axes, outer:[v.width,v.height], measurement:"whole"}
+    const row = {id:v.id, key:v.key, axes, outer:[v.width,v.height], measurement:"whole"}
+    if (row.outer.some(n => n < 0.00005)) {
+      const visible = v.children.filter(n => n.visible)
+      const line = visible[0]
+      const bounds = line?.absoluteRenderBounds
+      if (visible.length !== 1 || line.type !== "LINE" || !bounds || !line.opacity ||
+          !line.strokes.some(p => p.visible !== false && p.opacity !== 0))
+        throw Error("missing visible line evidence " + v.id)
+      row.line = {id:line.id, type:line.type, visible:line.visible, stroke_px:line.strokeWeight,
+                  render_px:[bounds.width,bounds.height]}
+    }
+    return row
   }
   const exact = request.controlIds?.[v.id]
   const hits = v.findAll(n => {

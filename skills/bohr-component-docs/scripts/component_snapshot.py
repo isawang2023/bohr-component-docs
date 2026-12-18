@@ -12,10 +12,12 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def size(pair):
+def size(pair, *, line=False):
     require(isinstance(pair, list) and len(pair) == 2 and all(
-        type(n) in (int, float) and math.isfinite(n) and n > 0 for n in pair), 'invalid size')
-    return [round(n, 4) for n in pair]
+        type(n) in (int, float) and math.isfinite(n) and n >= 0 for n in pair), 'invalid size')
+    rounded = [round(n, 4) for n in pair]
+    require(rounded.count(0) == int(line), 'invalid size')
+    return rounded
 
 
 def references(raw, batches, ids):
@@ -149,8 +151,17 @@ def build(raw, notes, batches=()):
         ids.add(v['id'])
         if v.get('measurement') == 'whole':
             require('control' not in v and not v.get('binding'), 'ambiguous measurement')
-            sizes.append(dict(id=v['id'], axes=a, row_px=size(v['outer']),
-                              control_id=None, control_px=None, measurement='whole'))
+            row = dict(id=v['id'], axes=a, row_px=size(v['outer'], line='line' in v),
+                       control_id=None, control_px=None, measurement='whole')
+            if 'line' in v:
+                line = v['line']
+                require(line.get('type') == 'LINE' and line.get('visible') is True
+                        and line.get('id') and line['id'] != v['id'], 'invalid line evidence')
+                stroke = line.get('stroke_px')
+                require(type(stroke) in (int, float) and math.isfinite(stroke) and stroke > 0,
+                        'invalid line stroke')
+                row['line'] = dict(line, render_px=size(line['render_px']))
+            sizes.append(row)
             continue
         c = v['control']
         require(c['id'] and c['id'] != v['id'] and c['name'] != 'Checkbox Line Align',

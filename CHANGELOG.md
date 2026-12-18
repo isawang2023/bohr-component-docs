@@ -163,3 +163,11 @@
 - 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/document-template.md, skills/bohr-component-docs/scripts/test_component_snapshot.py, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/read_component.js；CHANGELOG.md
 - 验证：核对 Figma Accordion 插槽原值。196 项测试通过，3 份旧样本重复生成一致，40 份 Markdown 文件路径无缺失，quick_validate 通过。尚未全库验证、发布或安装。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T17:08:35+08:00｜明确分隔线零尺寸外框的证据要求，单列描边和渲染尺寸
+
+- 改动：明确分隔线零尺寸外框的证据要求，单列描边和渲染尺寸
+- 原因：Command 分隔线和 Separator 的两个方向都有真实单边零外框，不能以描边厚度补成布局尺寸
+- 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/test_component_snapshot.py；CHANGELOG.md
+- 验证：197 项测试通过，Figma 只读复验 3 条线并用构建脚本校验，git diff --check 通过。未做产品视觉验收、安装和发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

@@ -18,6 +18,28 @@ class Snapshot(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(build(self.raw, self.notes)['dimensions'][0]['control_px'], [32, 18.4])
 
+    def test_whole_line(self):
+        v = self.raw['variants'][0]
+        del v['control']
+        v.update(measurement='whole', outer=[224, 0])
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+        v['line'] = dict(id='child', type='LINE', visible=True, stroke_px=1, render_px=[224, 1])
+        row = build(self.raw, self.notes)['dimensions'][0]
+        self.assertEqual(row['row_px'], [224, 0])
+        self.assertEqual(row['line']['stroke_px'], 1)
+        v['outer'] = [1e-15, 20]
+        v['line']['render_px'] = [1, 20]
+        self.assertEqual(build(self.raw, self.notes)['dimensions'][0]['row_px'], [0, 20])
+        for invalid in ({'visible': False}, {'stroke_px': 0}, {'type': 'FRAME'},
+                        {'render_px': [0, 20]}, {'id': 'v'}):
+            valid = v['line']
+            v['line'] = dict(valid, **invalid)
+            self.assertRaises(ValueError, build, self.raw, self.notes)
+            v['line'] = valid
+        for pair in ([0, 0], [-1, 20], [12, 20]):
+            v['outer'] = pair
+            self.assertRaises(ValueError, build, self.raw, self.notes)
+
     def test_gap(self):
         self.raw['def']['A']['variantOptions'].append('On')
         self.assertRaises(ValueError, build, self.raw, self.notes)
