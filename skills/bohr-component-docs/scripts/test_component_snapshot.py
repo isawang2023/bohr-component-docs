@@ -191,3 +191,31 @@ class Snapshot(unittest.TestCase):
             batch = self.ref_batch()
             del batch['refs'][0][key]
             self.assertRaises(ValueError, build, self.raw, self.notes, [batch])
+
+    def test_slot_keeps_undeclared_default(self):
+        self.raw['def']['Items'] = {'type':'SLOT', 'preferredValues':[]}
+        result = build(self.raw, self.notes)
+        self.assertNotIn('defaultValue', result['properties']['Items'])
+        self.raw['def']['Items']['preferredValues'] = 'anything'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_standalone_has_no_fictitious_variant_axis(self):
+        self.raw.update(kind='COMPONENT', variants=[dict(id='s', axes={}, outer=[50,30],
+                                                        measurement='whole')], refs=[])
+        self.raw['def'] = {}
+        self.notes['combinations'] = []
+        row = build(self.raw, self.notes)['dimensions'][0]
+        self.assertIsNone(row['control_px'])
+        self.assertEqual(row['row_px'], [50,30])
+        self.raw['variants'][0]['id'] = 'not-s'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_whole_cannot_hide_an_existing_control(self):
+        self.raw['variants'][0]['measurement'] = 'whole'
+        self.assertRaises(ValueError, build, self.raw, self.notes)
+
+    def test_reference_needs_match_before_case_root(self):
+        self.notes['cases'] = [dict(platform='Desktop', node='g', root='g', source='r',
+                                    date='2026-12-18', status='pending')]
+        self.raw['refs'][0]['matches'][0]['chain'][0][0]='wrong'
+        self.assertRaises(ValueError, build, self.raw, self.notes)

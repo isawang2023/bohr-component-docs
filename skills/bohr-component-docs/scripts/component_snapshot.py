@@ -109,6 +109,11 @@ def build(raw, notes, batches=()):
     props = raw['def']
     axes, targets = {}, {}
     for name, p in props.items():
+        if p['type'] == 'SLOT':
+            choices = p.get('preferredValues', [])
+            require(isinstance(choices, list) and all(isinstance(x, dict) and x.get('key')
+                    and x.get('type') in ('COMPONENT', 'COMPONENT_SET') for x in choices), name)
+            continue
         default = p['defaultValue']
         if p['type'] == 'VARIANT':
             values = p['variantOptions']
@@ -127,7 +132,13 @@ def build(raw, notes, batches=()):
             require(isinstance(default, str), name)
         else:
             raise ValueError('unsupported property: ' + name)
-    require(axes and raw['variants'], 'missing variants')
+    kind = raw.get('kind', 'COMPONENT_SET')
+    require(kind in ('COMPONENT', 'COMPONENT_SET'), 'unknown source kind')
+    if kind == 'COMPONENT':
+        require(not axes and len(raw['variants']) == 1
+                and raw['variants'][0]['id'] == raw['id'], 'standalone identity mismatch')
+    else:
+        require(axes and raw['variants'], 'missing variants')
     seen, ids, sizes = set(), set(), []
     for v in raw['variants']:
         a = v['axes']
@@ -136,6 +147,11 @@ def build(raw, notes, batches=()):
         require(v['id'] and v['id'] not in ids and pair not in seen, 'duplicate variant')
         seen.add(pair)
         ids.add(v['id'])
+        if v.get('measurement') == 'whole':
+            require('control' not in v and not v.get('binding'), 'ambiguous measurement')
+            sizes.append(dict(id=v['id'], axes=a, row_px=size(v['outer']),
+                              control_id=None, control_px=None, measurement='whole'))
+            continue
         c = v['control']
         require(c['id'] and c['id'] != v['id'] and c['name'] != 'Checkbox Line Align',
                 'measure the actual control, not the row or wrapper')
@@ -197,6 +213,8 @@ def build(raw, notes, batches=()):
                 dimensions=sizes, constraints=[rule(x) for x in notes['constraints']], cases=cases,
                 coverage=dict(expected=total, actual=len(ids), missing=missing,
                               gap_reason=notes.get('gap_reason')))
+    if kind == 'COMPONENT':
+        result['source']['kind'] = kind
     if gaps:
         result['gaps'] = gaps
     if raw.get('key'):

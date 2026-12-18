@@ -1,6 +1,6 @@
 # 组件属性 JSON（版本 1）
 
-先按[规则先行](rule-organization.md#规则先行)核对每一条设计判断，再把已核对的组件资料交给设计工具或其他 Agent。每个组件集单独生成，保留原始读取和有来源的人工说明。生成成功仅表示输入满足下列结构和关系检查。业务确认、视觉验收和发布各自单独记录。
+先按[规则先行](rule-organization.md#规则先行)核对每一条设计判断，再把已核对的组件资料交给设计工具或其他 Agent。每个权威组件集或独立主组件单独生成，保留原始读取和有来源的人工说明。生成成功仅表示输入满足下列结构和关系检查。业务确认、视觉验收和发布各自单独记录。
 
 ## 输出的六类信息
 
@@ -23,11 +23,19 @@
 - 六类字段始终保留。选型、约束缺少依据时用空数组，在 gaps 中以字段名为键写明原因。组合与案例缺失也要记录原因，可沿用旧资料的独立缺口记录。不要以测试说明填充选型。
 - 规则或组件变更后，用新的文件名导出并与上版比较。先核对变化涉及的规则，列出新增、变化、失效和影响。原文未变但已失去来源的规则也要列出。已经人工确认的内容不得批量改写。不得把差异清单直接同步到 Figma、飞书或安装目录。
 
+## 跨组件适用规则
+
+- 按文件、页面和节点 ID 定位。父组件、子项和独立主组件分别记录，变体只在所属集内记录。中文翻译副本、示例、测试稿不升为独立规范。来源有歧义时保留候选，不凭名字选定。
+- 独立主组件没有变体轴，按自身记一行，axes 为空。SLOT 保留推荐项和已声明的值。未声明默认值时不补默认值，推荐项不等于限制或业务默认。
+- 组件本身即测量对象时，明确传 measurement 为 whole，记录整体宽高，control_id 和 control_px 留空。有独立控件时仍须测子层。定位失败不能改成 whole。
+- 颜色、字体、间距等公共规则引用[公共依据](shared-rules.md)，不从样本倒推。选择、组合、约束或案例未能取证时在 gaps 逐项说明，禁止把空缺当成禁止使用。
+- 清单分别标明页面、实际资产数、生成数和待核对原因。一个主集不能代表整页。业务待定项跟随条目，不阻断可独立核实的属性。缺口影响通用规则或来源身份时，先处理再导出受影响项。
+
 ## 只读采集
 
 在获得授权的 Figma 宿主中加载[采集脚本](../scripts/read_component.js)，在脚本前加一行 `const request = <实际 JSON 对象>;`，用宿主对同一个 fileKey 执行。一次只读一个页面。不得把节点名或用户输入拼成代码，参数用 JSON 序列化。
 
-1. 取组件集。传 fileKey、page（页面 ID）、setId（本地组件集 ID）、controlName（已核实的实际控件层名）。若控件和内部图层同名，可通过 excludeParent 排除特定父层，也可用 controlIds 指定各变体实际控件 ID。缺失或多解时先查图层，不按顺序猜测。输出保存为 source.json。实例替换的推荐项只保留数量。
+1. 取组件集。传 fileKey、page（页面 ID）、setId（本地组件集或独立主组件 ID）、controlName（已核实的实际控件层名）。若控件和内部图层同名，可通过 excludeParent 排除特定父层，也可用 controlIds 指定各变体实际控件 ID。缺失或多解时先查图层，不按顺序猜测。输出保存为 source.json。实例替换的推荐项只保留数量。
 2. 取引用。按页面传 fileKey、page、setId、setKey（上一步返回的 key）和 roots（选定区块 ID 列表）。每页输出单独的引用文件。返回的是所选范围，不能宣称查完所有页面。返回过大时拆分核对，缺项不得标作读全。
 3. 仅以本集 ID 或已核实的发布标识识别来源。远程引用需要组件集 key 和变体 key 均匹配，保留原主组件 ID 和本地映射 local_variant。匹配不证明内部样式版本一致。无主组件、标识冲突或重复根均须核对。每个实例的 hidden 记录从实例到所选根之间隐藏的节点。缺字段为未知，空数组仅表明这段路径未隐藏，不证明整页视觉可见。
 4. 组合规则必须有逐项实例依据。案例里的隐藏控件不能当作用户可操作的证据。若缺少对应端的真实操作，只记录设计示例及待确认状态。
@@ -36,7 +44,7 @@
 
 先按[规则整理](rule-organization.md)取源。scan_component.py 的汇总缺少逐变体测量和实例祖先链，需要再读 Figma 节点。准备源文件和规则说明两份 UTF-8 JSON，可另附分页面引用文件，脚本本身不连接 Figma。
 
-- source.json 提供 fileKey、page、name、id、def、variants、refs。def 是组件属性定义，当前支持 VARIANT、BOOLEAN、TEXT、INSTANCE_SWAP。variants 每项含 id、axes、outer（宽高数组）、control（id、name、size 宽高数组）。refs 每项含 id 和 matches。每个匹配项含 id、main 和 chain，按实例到祖先顺序列出 [节点 ID, 名称, 类型]，包含目标祖先。页面作为根时保留页面节点。
+- source.json 提供 fileKey、page、name、id、def、variants、refs。def 是组件属性定义，当前支持 VARIANT、BOOLEAN、TEXT、INSTANCE_SWAP、SLOT。variants 每项含 id、axes、outer（宽高数组）、control（id、name、size 宽高数组）。refs 每项含 id 和 matches。每个匹配项含 id、main 和 chain，按实例到祖先顺序列出 [节点 ID, 名称, 类型]，包含目标祖先。页面作为根时保留页面节点。
 - 对于 INSTANCE_SWAP，须通过默认值 ID 查询实际主组件，并把 id、type（COMPONENT）、name、key、remote 存到 targets[完整属性名]。如果所测控件直接绑定该属性，记录变体的 binding.mainComponent 和 control.main 供交叉核对。输出的 swap_targets 只证明默认引用。推荐列表未完整读取时在约束里写明范围，禁止推断全部可用。
 - notes.json 提供 file_key、component_set、read_date（YYYY-MM-DD）、selection 和 constraints（均为 text、source 对象数组）、combinations（node、text）、cases（title、platform 为 Web 或 Desktop、node、root、source、date、status）。日期在来源说明中区分读取日与业务观察日。没有证据时组合或案例可传空数组，另记缺口。轴组合有缺失时提供 gap_reason。
 - 运行下方命令。输出文件必须尚不存在。同名组件须核对主组件 ID。混用、缺失或类型不支持时，单列原始证据待核对，禁止替换成近似变体或自动补全。重跑写入新文件后比较差异。

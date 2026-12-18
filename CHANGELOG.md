@@ -155,3 +155,11 @@
 - 涉及文件：README.md, skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/README.md, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/test_component_snapshot.py；CHANGELOG.md
 - 验证：入口 80 行，quick_validate 通过，40 份 Markdown 相对文件路径无缺失。192 项测试通过。实际只读采集 Checkbox、Switch、图标包装组件 40/64/10 个变体并核对原尺寸，按指定范围读取引用，导出重跑字节一致且旧文件防覆盖。未执行全库扫描、整页视觉及线上业务验收、发布或宿主加载。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T16:58:00+08:00｜统一规则确认依据，补充插槽、独立主组件与整体尺寸的导出规则
+
+- 改动：统一规则确认依据，补充插槽、独立主组件与整体尺寸的导出规则
+- 原因：线上观察不代表人工确认。折叠面板插槽无默认值，独立主组件与容器不能虚构变体或子控件。
+- 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/document-template.md, skills/bohr-component-docs/scripts/test_component_snapshot.py, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/read_component.js；CHANGELOG.md
+- 验证：核对 Figma Accordion 插槽原值。196 项测试通过，3 份旧样本重复生成一致，40 份 Markdown 文件路径无缺失，quick_validate 通过。尚未全库验证、发布或安装。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

@@ -33,8 +33,7 @@ if (roots) {
       batch.forEach((i, j) => {
         const main = mains[j]
         if (!main) { unresolved.push(i.id); return }
-        const owner = main.parent
-        if (owner?.type !== "COMPONENT_SET") return
+        const owner = main.parent?.type === "COMPONENT_SET" ? main.parent : main
         if (owner.id !== setId && !(request.setKey && owner.key === request.setKey)) return
         let a = i
         const chain = []
@@ -55,7 +54,8 @@ if (roots) {
   return checked({fileKey, page, setId, refs})
 }
 const s = await figma.getNodeByIdAsync(setId)
-if (s?.type !== "COMPONENT_SET" || !belongs(s) || s.remote) throw Error("invalid local set")
+if (!s || !["COMPONENT_SET","COMPONENT"].includes(s.type) ||
+    s.parent?.type === "COMPONENT_SET" || !belongs(s) || s.remote) throw Error("invalid local source")
 const def = JSON.parse(JSON.stringify(s.componentPropertyDefinitions))
 const targets = {}
 for (const [name, d] of Object.entries(def)) {
@@ -68,8 +68,14 @@ for (const [name, d] of Object.entries(def)) {
     delete d.preferredValues
   }
 }
-const variants = await Promise.all(s.children.map(async v => {
+const members = s.type === "COMPONENT" ? [s] : s.children
+const variants = await Promise.all(members.map(async v => {
   if (v.type !== "COMPONENT") throw Error("unexpected child " + v.id)
+  const axes = s.type === "COMPONENT" ? {} : v.variantProperties
+  if (request.measurement === "whole") {
+    if (controlName || request.controlIds) throw Error("choose one measurement")
+    return {id:v.id, key:v.key, axes, outer:[v.width,v.height], measurement:"whole"}
+  }
   const exact = request.controlIds?.[v.id]
   const hits = v.findAll(n => {
     if (exact ? n.id !== exact : n.name !== controlName) return false
@@ -85,7 +91,7 @@ const variants = await Promise.all(s.children.map(async v => {
   const c = hits[0]
   if (!c) throw Error("missing control " + v.id)
   const control = {id:c.id, name:c.name, size:[c.width,c.height]}
-  const data = {id:v.id, key:v.key, axes:v.variantProperties, outer:[v.width,v.height], control}
+  const data = {id:v.id, key:v.key, axes, outer:[v.width,v.height], control}
   if (c.type === "INSTANCE") {
     const m = await c.getMainComponentAsync()
     if (!m) throw Error("missing control main " + c.id)
@@ -95,4 +101,4 @@ const variants = await Promise.all(s.children.map(async v => {
   }
   return data
 }))
-return checked({fileKey, page, name:s.name, id:s.id, key:s.key, def, variants, targets, refs:[]})
+return checked({fileKey, page, kind:s.type, name:s.name, id:s.id, key:s.key, def, variants, targets, refs:[]})
