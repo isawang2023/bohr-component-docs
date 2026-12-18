@@ -123,3 +123,11 @@
 - 涉及文件：skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/no-screenshot-review.md, skills/bohr-component-docs/scripts/check_layout.py, skills/bohr-component-docs/scripts/test_layout.py；CHANGELOG.md
 - 验证：160 项程序测试和 quick_validate 通过。以之前矩阵、组和本次示例共94个左侧对象读数复核，28个可见文案逐个实测长文与恢复。未扩展到纯观感和其他端侧。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T15:07:19+08:00｜新增组件六类属性 JSON 生成与来源校验
+
+- 改动：新增组件六类属性 JSON 生成与来源校验
+- 原因：供其他工具复用选型、组合、属性、尺寸、约束及案例，防止同名主组件和对齐容器被误用
+- 涉及文件：skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/test_component_snapshot.py, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/references/rule-organization.md；CHANGELOG.md
+- 验证：入口检查有效，168 项单测通过。Checkbox 40、Switch 64 个变体均无缺项，二次生成逐字节一致。文献案例 10 个异源实例另列。未发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
