@@ -139,3 +139,11 @@
 - 涉及文件：skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/test_component_snapshot.py, skills/bohr-component-docs/references/component-snapshot.md；CHANGELOG.md
 - 验证：修改前真实样本拒绝生成，新增正例失败。修改后 171 项测试通过，入口有效，包装组件 10 个尺寸均与实际内部引用匹配，三份样本重复生成一致。未逐项核对 1235 个推荐值。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T15:50:05+08:00｜修复组件扫描入口并阻止失败结果覆盖旧数据
+
+- 改动：修复组件扫描入口并阻止失败结果覆盖旧数据
+- 原因：帮助命令和导入均因缺少 re 报错。扫描应使用只读沙箱，且查询失败、组件集不符或错误对象不得记为成功。
+- 涉及文件：skills/bohr-component-docs/scripts/scan_component.py, skills/bohr-component-docs/scripts/test_scan_component.py；CHANGELOG.md
+- 验证：复现启动失败后修复，178 项测试通过，含 7 项新增回归。quick_validate 通过，直接读取的 Checkbox 8 个属性及 40 个变体转换后通过本地解析检查。CLI 子进程为模拟测试，未执行嵌套联网扫描。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

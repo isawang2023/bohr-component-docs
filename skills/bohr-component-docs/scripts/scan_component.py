@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -73,9 +74,9 @@ def find_codex():
 
 def run_codex(codex, prompt, timeout):
     cmd = [codex, "exec", "--skip-git-repo-check",
-           "--dangerously-bypass-approvals-and-sandbox", prompt]
+           "--sandbox", "read-only", prompt]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-    return proc.stdout + proc.stderr
+    return proc.stdout if proc.returncode == 0 else ""
 
 
 GENERIC_NAMES = re.compile(
@@ -124,24 +125,29 @@ def regroup_usage(data):
 
 
 def extract_json(text):
-    """从输出里抓第一个完整的 JSON 对象。"""
-    start = text.find("{")
-    if start < 0:
+    """只接受完整结果，拒绝错误对象或混入的日志。"""
+    try:
+        data = json.loads(text.strip())
+    except json.JSONDecodeError:
         return None
-    depth = 0
-    for i in range(start, len(text)):
-        c = text[i]
-        if c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-            if depth == 0:
-                blob = text[start:i + 1]
-                try:
-                    return json.loads(blob)
-                except json.JSONDecodeError:
-                    return None
-    return None
+    return data if isinstance(data, dict) and "error" not in data else None
+
+
+def valid_result(data, label, component_set):
+    if not data:
+        return False
+    if label == "properties":
+        return (data.get("component_set") == component_set
+                and isinstance(data.get("properties"), dict)
+                and type(data.get("variant_count")) is int and data["variant_count"] > 0
+                and isinstance(data.get("sizes"), dict))
+    return (type(data.get("total")) is int and data["total"] >= 0
+            and isinstance(data.get("by_page"), list)
+            and isinstance(data.get("by_block"), list)
+            and all(isinstance(b, dict) and type(b.get("count")) is int
+                    and b["count"] >= 0 and isinstance(b.get("ancestors"), list)
+                    and all(isinstance(a, str) for a in b["ancestors"])
+                    for b in data["by_block"]))
 
 
 def main():
@@ -182,9 +188,8 @@ def main():
             continue
 
         data = extract_json(text)
-        if not data:
-            print(f"[{label}] 没有拿到可解析的 JSON。原始输出前 400 字：", file=sys.stderr)
-            print(text[:400], file=sys.stderr)
+        if not valid_result(data, label, args.component_set):
+            print(f"[{label}] 查询失败或返回格式不符，未写入。", file=sys.stderr)
             failed += 1
             continue
 
