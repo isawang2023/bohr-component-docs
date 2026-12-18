@@ -115,3 +115,11 @@
 - 涉及文件：README.md；skills/bohr-component-docs/references/figma-naming.md；CHANGELOG.md
 - 验证：153 项程序测试通过。未做真实 Figma 验收。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-18T14:47:00+08:00｜补充首行对齐、变体全覆盖及长文重排检查
+
+- 改动：补充首行对齐、变体全覆盖及长文重排检查
+- 原因：Switch 首轮只改组内实例，矩阵漏检，示例文字加长后覆盖后续内容
+- 涉及文件：skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/no-screenshot-review.md, skills/bohr-component-docs/scripts/check_layout.py, skills/bohr-component-docs/scripts/test_layout.py；CHANGELOG.md
+- 验证：160 项程序测试和 quick_validate 通过。以之前矩阵、组和本次示例共94个左侧对象读数复核，28个可见文案逐个实测长文与恢复。未扩展到纯观感和其他端侧。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
