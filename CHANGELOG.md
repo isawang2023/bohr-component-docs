@@ -179,3 +179,11 @@
 - 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/component_options.py, skills/bohr-component-docs/scripts/test_component_options.py；CHANGELOG.md
 - 验证：203 项单测及 quick_validate 通过。按 12 月 18 日快照逐项查询 1788 个节点及 268 种未见组合，均与清单一致。未重读线上或验收视觉、未安装。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-21T20:08:40+08:00｜复核文档按组件归组，收起子项及技术详情，区分待决策和已确认内容
+
+- 改动：复核文档按组件归组，收起子项及技术详情，区分待决策和已确认内容
+- 原因：原查询页按节点逐条列出，让同一个交互分散在多个入口
+- 涉及文件：skills/bohr-component-docs/references/component-snapshot.md；CHANGELOG.md
+- 验证：规则文档及差异已复核，203 项测试和 quick_validate 通过。展示与团队表另验，未发布或安装。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
