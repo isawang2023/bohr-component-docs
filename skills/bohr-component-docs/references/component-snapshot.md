@@ -59,3 +59,15 @@ python3 -B scripts/component_snapshot.py source.json notes.json component.json
 ```sh
 python3 -B scripts/component_snapshot.py source.json notes.json updated.json --refs page-a.json --refs page-b.json --compare component.json
 ```
+
+## 选择已有状态
+
+先定位本次所用的主组件或子项，核对来源和日期。只查当前资产的变体属性。文本、显隐开关、插槽和实例替换另从 properties 查。用[状态查询脚本](../scripts/component_options.py)读取一份已有 v1 文件。下面用 Tabs 举例。
+
+```sh
+python3 -B scripts/component_options.py tabs.json '{"Variant":"Line","Orientation":"Vertical"}'
+```
+
+- exact 表示这组值有实际节点，仍须核对使用条件。partial 表示条件不全，保留所有匹配项，即使只剩一项也不擅自补选。
+- absent 表示快照中未见。alternatives 按属性分别列出只改这一项时出现过的值，不可把不同替代方案拼成一个状态。保留原需求，先确定可以改变的条件。例中坚持竖排可核对 Default，保留 Line 则查默认方向。两项都固定时登记缺口。
+- 轴名、值或快照有误时先核对来源。属性列表里的取值不能任意组合。将实际取值范围作为 observed 记录在约束中，另用 pending 标注业务取舍。用户确认须限定范围，原有差异、案例及其证据需保留。不要把缺少独立变体写成禁止使用或线上不支持。

@@ -171,3 +171,11 @@
 - 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/component_snapshot.py, skills/bohr-component-docs/scripts/test_component_snapshot.py；CHANGELOG.md
 - 验证：197 项测试通过，Figma 只读复验 3 条线并用构建脚本校验，git diff --check 通过。未做产品视觉验收、安装和发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-21T11:09:49+08:00｜按实际变体查询组件状态并列出一次只改一个属性的可选方案
+
+- 改动：按实际变体查询组件状态并列出一次只改一个属性的可选方案
+- 原因：属性值可分别存在但组合缺失，设计选型需区分精确命中、条件不全与无此组合
+- 涉及文件：skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/component_options.py, skills/bohr-component-docs/scripts/test_component_options.py；CHANGELOG.md
+- 验证：203 项单测及 quick_validate 通过。按 12 月 18 日快照逐项查询 1788 个节点及 268 种未见组合，均与清单一致。未重读线上或验收视觉、未安装。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
