@@ -7,6 +7,7 @@
 | `scan_component.py` | 通过 Codex CLI 做初步盘点。无授权或缺工具时直接用宿主读取 | 汇总不代替逐变体测量 |
 | [read_component.js](read_component.js) | 通过 Figma 插件接口读取指定组件集或指定区块的实例来源 | 只读指定范围，不搜索整库 |
 | [component_snapshot.py](component_snapshot.py) | [生成和对比六类属性](../references/component-snapshot.md)，强制保留已有输出文件 | 不能确认业务含义或自动同步安装版 |
+| [document_review.py](document_review.py) | [核对既有文档](../references/document-review.md)的位置、章节顺序及实测资产与 JSON 的差异 | 不推断缺失内容，不修改画布或验收状态 |
 | [check_layout.py](check_layout.py) | 复核首行中心、长文重排和恢复数据 | 不代替完整视觉验收 |
 | `check_evidence.py` | 核对安全记录（逐字段保护、问题处置与人工复核版本）、声明档位及用户依据字段、四根独立映射、两端场景、检查项、结果版本及证据引用 | 不认证证据真实、来源穷尽、视觉质量或业务行为 |
 | `test_check_evidence.py`、`test_business_evidence.py`、`test_online_execution.py` | 使用测试数据检查校验器逻辑 | 不等于真实 Figma 或线上运行验收 |

@@ -7,6 +7,8 @@ description: Use when 从 Figma 导出玻尔组件属性 JSON、对比更新，�
 
 按用户原请求确定范围。整理或导出组件资料时，先按[规则整理](references/rule-organization.md#规则先行)核对适用范围、依据与确认状态，需要导出时再按[组件属性 JSON](references/component-snapshot.md)生成或对比。仅导出时只读，不改画布。完整整理仍执行下面的三块交付和三项硬门槛。
 
+检查既有组件是否符合当前规则、接续旧稿或核对新旧差异时，先做[既有文档差异检查](references/document-review.md)。保留人工验收和既有产物，按组件合并差异。只读检查不启动重做。
+
 ## 三档任务与正式交付物
 
 | 档位 | 适用请求与最小流程 | 完成表述 |

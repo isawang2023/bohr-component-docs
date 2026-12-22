@@ -195,3 +195,11 @@
 - 涉及文件：skills/bohr-component-docs/validation/plan.md, skills/bohr-component-docs/validation/module-handoff-cases.md, skills/bohr-component-docs/scripts/test_package_contract.py；CHANGELOG.md
 - 验证：隔离候选版 203 项单测和 quick_validate 通过，已核对模块交接与四根清单。未含并行开发的文档检查测试，未执行真实 Figma 或双端验收。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-22T17:41:47+08:00｜增加既有文档差异检查，核对章节位置和组件 JSON 实际状态
+
+- 改动：增加既有文档差异检查，核对章节位置和组件 JSON 实际状态
+- 原因：避免重复整理，把历史确认、中文文档完整性和资产差异分开判断。已声明但未提供的组合不能误报为采集失败。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/scripts/README.md, skills/bohr-component-docs/scripts/document_review.py, skills/bohr-component-docs/scripts/test_document_review.py；CHANGELOG.md
+- 验证：215 项单测通过，包检查通过，181 处包内链接可达。32 页规则定位，Figma 68 页 284 项资产与 v7 的 1788 条实际记录对照无差异，268 个未提供组合保持缺失。未核验完整视觉、两端业务和新宿主加载。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
