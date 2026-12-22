@@ -37,7 +37,8 @@ class PackageContractTests(unittest.TestCase):
         fixtures.EvidenceTests.setUp(self)
         document_fixture(self)
 
-    def test_design_with_three_separate_roots_passes(self):
+    def test_design_with_four_separate_roots_passes(self):
+        self.assertEqual({"assets", "rules", "examples", "components"}, set(self.contract["document_roots"]))
         self.assertEqual([], self.run_check()["errors"])
 
     def test_assets_omitted_is_rejected(self):

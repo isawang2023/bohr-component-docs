@@ -187,3 +187,11 @@
 - 涉及文件：skills/bohr-component-docs/references/component-snapshot.md；CHANGELOG.md
 - 验证：规则文档及差异已复核，203 项测试和 quick_validate 通过。展示与团队表另验，未发布或安装。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-22T17:34:35+08:00｜统一业务规则与示例翻译分工，按三块文档和独立资产四根验收
+
+- 改动：统一业务规则与示例翻译分工，按三块文档和独立资产四根验收
+- 原因：修正无英文原稿、跨端案例及局部修复的旧验收口径，防止漏检资产
+- 涉及文件：skills/bohr-component-docs/validation/plan.md, skills/bohr-component-docs/validation/module-handoff-cases.md, skills/bohr-component-docs/scripts/test_package_contract.py；CHANGELOG.md
+- 验证：隔离候选版 203 项单测和 quick_validate 通过，已核对模块交接与四根清单。未含并行开发的文档检查测试，未执行真实 Figma 或双端验收。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
