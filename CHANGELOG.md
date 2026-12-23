@@ -203,3 +203,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/scripts/README.md, skills/bohr-component-docs/scripts/document_review.py, skills/bohr-component-docs/scripts/test_document_review.py；CHANGELOG.md
 - 验证：215 项单测通过，包检查通过，181 处包内链接可达。32 页规则定位，Figma 68 页 284 项资产与 v7 的 1788 条实际记录对照无差异，268 个未提供组合保持缺失。未核验完整视觉、两端业务和新宿主加载。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-23T15:10:33+08:00｜明确翻译区样式变更后的中英文逐项复查要求
+
+- 改动：明确翻译区样式变更后的中英文逐项复查要求
+- 原因：在警告对话框修复中误将玻尔业务按钮覆盖到翻译区。需要对照英文原件检查变体、图层、链接和样式。
+- 涉及文件：skills/bohr-component-docs/references/translation.md；CHANGELOG.md
+- 验证：对照 Alert Dialog 修复前后实测，检查识别出 10 个示例位置或高度不匹配，页脚缺 3 项。翻译区和业务案例分开核对。检查 Markdown 内部链接与 git diff --check。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
