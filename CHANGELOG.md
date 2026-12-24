@@ -219,3 +219,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/source-and-triage.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：读回三组件已有整理记录。上传进度独立只读推演后澄清继承清单和业务案例取源边界。最终入口校验、215 项既有单元测试、198 处包内链接及 git diff --check 通过。新增五个场景未在 Figma 实跑，未复验 Web、桌面、视觉和宿主加载。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T15:05:15+08:00｜明确业务扩展七区顺序，补充基础译文归属、显隐与比例验证
+
+- 改动：明确业务扩展七区顺序，补充基础译文归属、显隐与比例验证
+- 原因：用户确认七区结构。对话上下文用量试跑发现业务扩展无单独英文来源，且隐藏子层保留的宽度不能用于判定实际比例。新增 E13 与 E14。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：Figma 独立试跑页 32022:1796 实测六档、两主题、两宽度、长短标签和显隐共96组，修复2个中文参照图标坐标，240条写前写后保护记录一致。42项记录校验通过。初次将中英文图标合并计数、无关历史人工验收混入，已按对象纠正并保留首轮。入口检查、215项现有测试、199个内部链接通过。单样本，不代表其他组件、完整视觉或Web及桌面实机验收通过。未安装和发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
