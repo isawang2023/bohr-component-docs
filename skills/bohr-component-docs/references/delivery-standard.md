@@ -10,7 +10,7 @@
 | 示例翻译页 Examples | 独立根；与英文示例页逐项对应，数量与顺序一致，含浅色与深色 | P/A/B/C/E，适用 C1/C2 |
 | 中文 Components | 独立根；基础部分与英文 Components 逐项对应，有英文单词的翻成中文，没有单词的保持原样；版式与视觉逐节点对齐英文 Components 本身 | P/A/C/E，适用 C1/C2 |
 
-业务补充规则放入 Rules。业务主组件、属性与状态和布局预览放入中文 Components 的[业务扩展子区](business-extension.md#最终产物放在哪里)。其实际资产用 assets 单独定位检查，不能另设第四块。讨论稿与原稿参照不计入正式交付。
+中文 Components [只放组件块](business-extension.md#最终产物放在哪里)。业务补充规则、属性说明、状态与布局示例放在 Rules 对应条款下，用实际实例关联主组件。其实际资产用 assets 单独定位检查，不能另设第四块。讨论稿与原稿参照不计入正式交付。
 
 Web 与 Desktop 是场景来源维度，contract/report/check-result 是本地记录，均不是新增设计交付物。未要求专文不增加 Markdown 交付分母。新业务案例不抵消矩阵或基础示例缺项。
 

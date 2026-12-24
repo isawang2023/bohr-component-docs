@@ -235,3 +235,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：入口检查、215 项自动测试和 203 个包内引用通过。Figma 32022:1796 原位迁移，6 个业务变体与 14 个状态预览引用正常，96 组实例编辑及两种主题缩窄恢复通过，16 组中英内容一致。222 个来源节点无差异。验收记录 39 项，37 项通过，2 项端侧行为不适用。未验证纯视觉观感、线上行为或安装加载。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T16:56:02+08:00｜限定中文 Components 只放组件块，业务展示跟随 Rules 对应条款并核验真实嵌套引用
+
+- 改动：限定中文 Components 只放组件块，业务展示跟随 Rules 对应条款并核验真实嵌套引用
+- 原因：用户指出仅移动整块预览未建立业务与基础组件关联，组件区不应混入展示卡和属性说明。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：Skill 结构、git diff --check 和 215 项单元测试通过。Figma 试跑页核对两套组件和原矩阵、18 个业务实例、96 组编辑与 16 组双语对照；37 项设计检查通过，2 项运行端不适用，记录校验通过。未评完整视觉及 Web 或桌面运行，未发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
