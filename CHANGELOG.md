@@ -243,3 +243,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：Skill 结构、git diff --check 和 215 项单元测试通过。Figma 试跑页核对两套组件和原矩阵、18 个业务实例、96 组编辑与 16 组双语对照；37 项设计检查通过，2 项运行端不适用，记录校验通过。未评完整视觉及 Web 或桌面运行，未发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T17:28:28+08:00｜将已有组件和业务文字的组合限定在 Rules，按基础组件直接验收
+
+- 改动：将已有组件和业务文字的组合限定在 Rules，按基础组件直接验收
+- 原因：上下文已使用、数值和进度条只是一种业务排法。旧规则将排法当成组件变体，易误导为唯一布局。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：Skill 结构和 215 项测试通过，git diff --check 通过。Figma 进度条试跑页组件区只留基础组件及原矩阵。15 个直接引用、90 组明暗与宽度测试通过。34 项设计检查通过，两项端侧不适用，记录校验通过。未验收完整视觉及端侧运行，未发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
