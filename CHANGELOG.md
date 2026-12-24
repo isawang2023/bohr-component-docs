@@ -211,3 +211,11 @@
 - 涉及文件：skills/bohr-component-docs/references/translation.md；CHANGELOG.md
 - 验证：对照 Alert Dialog 修复前后实测，检查识别出 10 个示例位置或高度不匹配，页脚缺 3 项。翻译区和业务案例分开核对。检查 Markdown 内部链接与 git diff --check。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T14:40:22+08:00｜从 Dialog、Alert、Sonner 提炼业务组件扩展流程与验收规则初稿
+
+- 改动：从 Dialog、Alert、Sonner 提炼业务组件扩展流程与验收规则初稿
+- 原因：区分实例复用、属性、变体和独立主组件，明确讨论稿与正式资产的修改范围，保护翻译、原稿和人工内容，区分状态预览与实际业务案例。沿用三档验收并新增五项回归情境。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/source-and-triage.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：读回三组件已有整理记录。上传进度独立只读推演后澄清继承清单和业务案例取源边界。最终入口校验、215 项既有单元测试、198 处包内链接及 git diff --check 通过。新增五个场景未在 Figma 实跑，未复验 Web、桌面、视觉和宿主加载。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
