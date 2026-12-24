@@ -227,3 +227,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：Figma 独立试跑页 32022:1796 实测六档、两主题、两宽度、长短标签和显隐共96组，修复2个中文参照图标坐标，240条写前写后保护记录一致。42项记录校验通过。初次将中英文图标合并计数、无关历史人工验收混入，已按对象纠正并保留首轮。入口检查、215项现有测试、199个内部链接通过。单样本，不代表其他组件、完整视觉或Web及桌面实机验收通过。未安装和发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T16:02:18+08:00｜恢复三块正式交付，业务规则归 Rules，业务主组件和状态预览归 Components
+
+- 改动：恢复三块正式交付，业务规则归 Rules，业务主组件和状态预览归 Components
+- 原因：用户确认业务补充并入原文档。将翻译对照限定在 Examples 和基础组件，扩展子区按实际父链与引用验收，讨论稿仅作过程资料。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：入口检查、215 项自动测试和 203 个包内引用通过。Figma 32022:1796 原位迁移，6 个业务变体与 14 个状态预览引用正常，96 组实例编辑及两种主题缩窄恢复通过，16 组中英内容一致。222 个来源节点无差异。验收记录 39 项，37 项通过，2 项端侧行为不适用。未验证纯视觉观感、线上行为或安装加载。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
