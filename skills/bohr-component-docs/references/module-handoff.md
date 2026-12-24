@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 取源与保护 | 原请求、授权写入范围、源与目标线索 | 实际源清单、读取覆盖、共享依赖与写前保护基线；缺失项及定位路径 | [定位分流](source-and-triage.md)、[执行检查](execution-checks.md)、[原稿保护](translation.md#英文原稿保护写入前后必检) |
 | 资产与状态 | 源属性/状态清单、保护基线、适用模板 | assets 根或局部资产对象；真实实例、属性/状态/主题映射及受影响检查 | [抽取与实例](component-extraction.md)、[整页检查](page-completeness.md) |
-| 示例与组件翻译 | 完整英文条目及层级、Examples 与中文 Components 目标位置、对应模板角色 | Examples 原稿区与中文 Components 基础部分的 E↔C 对账。补充区另交缺项清单与真实实例状态。无源或有歧义时保留缺口 | [翻译](translation.md)、[交付细则](delivery-contract.md) |
+| 示例与组件翻译 | 完整英文条目及层级、Examples 与中文 Components 目标位置、对应模板角色 | Examples 原稿区与中文 Components 基础部分的 E↔C 对账。精选用法另交选例理由与实际显示结果，核对 Rules 的对应示范仍在原条款下。无源或有歧义时保留缺口 | [翻译](translation.md)、[交付细则](delivery-contract.md) |
 | 模板与版式 | 指定 Button 两种参照、资产实例 | Rules 与 Examples 对应外壳与固定角色；版式逐角色对齐 Button。正文含义由其他模块负责 | [文档模板](document-template.md)、[Button 参照](bohrium-button-template.md)、[无截图检查](no-screenshot-review.md) |
 | 业务规则与案例 | 场景目的、适用端、已有证据及有效性；中文 Components 与规则页模板 | 每端独立观察/失败记录、必要元素与关系清单；用中文 Components 搭完整可编辑案例放入 Rules 页“典型场景”并反查来源；取源本身不算实例交付 | [场景证据](scenario-evidence.md)、[规则整理](rule-organization.md)、[逐端记录](task-evidence.md#逐端执行记录) |
 | 统一验收 | 当前总清单、各模块实际产物和证据 | 独立读回、差异及退回模块、分项判定、记录检查和本地进度；由总入口汇总本档完成状态 | [统一验收](acceptance.md)、[任务证据](task-evidence.md) |
