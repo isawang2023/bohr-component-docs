@@ -275,3 +275,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/scenario-evidence.md, skills/bohr-component-docs/references/page-completeness.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/module-handoff.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/document-template.md, skills/bohr-component-docs/references/bohrium-button-template.md, README.md, skills/bohr-component-docs/validation/plan.md, skills/bohr-component-docs/validation/module-handoff-cases.md, skills/bohr-component-docs/references/task-evidence.md；CHANGELOG.md
 - 验证：独立 Alert 试跑页按用户复制的 32089:4739 核对明暗各 14 条原例，分别接排 3 条精选实例。恢复 Rules 的 16 个实例，核对原组件引用、可见文字、间距和跳转。48 项记录检查通过，2 项端侧不适用。215 个自动化测试通过，159 个相对链接目标文件存在，git diff --check 通过。没有重新实测线上行为或截图。未发布或同步安装副本及 Obsidian。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T20:32:06+08:00｜正式纳入业务组件扩展流程，按用户筛选与主题配对同步已通过的试跑稿
+
+- 改动：正式纳入业务组件扩展流程，按用户筛选与主题配对同步已通过的试跑稿
+- 原因：保护人工删改、既有规则及正式组件引用，区分原例、授权排除项和新增用法，防止重复迁入或引用试跑资产
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/translation.md；CHANGELOG.md
+- 验证：215 项自动测试通过。3 个修改文件的 62 处内部引用和锚点检查通过。Sonner、Progress、Kbd 正式中文稿分别完成 42、28、46 项记录校验，原稿保护核对一致，已复核 Alert 深浅各 14 例。未新做线上实机或截图验收，KbdGroup 隐藏首键的历史问题保留。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
