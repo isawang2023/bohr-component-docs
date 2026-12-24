@@ -259,3 +259,11 @@
 - 涉及文件：skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：本地检查与 215 项测试通过。对照同库七个组件。Progress 试跑页与正式中文稿 49 节点逐项核对，保留授权的蓝色，60 次属性切换和还原、90 组布局复验通过。36 项设计检查通过，端侧两项不适用，记录校验通过。未做完整视觉验收或发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T19:53:28+08:00｜将通用组合与状态补充到 Examples，分别验收原稿区与补充区
+
+- 改动：将通用组合与状态补充到 Examples，分别验收原稿区与补充区
+- 原因：用户确认保留英文示例和布局，通用状态移入 Examples，Rules 聚焦选型、行为与业务场景，Components 只放组件块。
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/scenario-evidence.md, skills/bohr-component-docs/references/page-completeness.md, skills/bohr-component-docs/references/delivery-standard.md, skills/bohr-component-docs/references/delivery-contract.md, skills/bohr-component-docs/references/module-handoff.md, skills/bohr-component-docs/references/rule-organization.md, skills/bohr-component-docs/references/document-template.md, skills/bohr-component-docs/references/bohrium-button-template.md, README.md, skills/bohr-component-docs/validation/plan.md, skills/bohr-component-docs/validation/module-handoff-cases.md, skills/bohr-component-docs/references/task-evidence.md；CHANGELOG.md
+- 验证：Figma Alert 独立试跑稿 32078:11988，原区 27 个示例和布局保持，新增明暗各 14 个示例，真实嵌套按钮与 28 个实例开关复原通过。检查 44 处图标、页脚顺延及链接。69 项记录校验通过，端侧 2 项不适用，未重测线上及像素外观。215 个自动化测试通过，159 个文档相对链接文件存在，git diff --check 通过。未发布、安装或同步 Obsidian。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
