@@ -251,3 +251,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/component-extraction.md, skills/bohr-component-docs/references/document-review.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
 - 验证：Skill 结构和 215 项测试通过，git diff --check 通过。Figma 进度条试跑页组件区只留基础组件及原矩阵。15 个直接引用、90 组明暗与宽度测试通过。34 项设计检查通过，两项端侧不适用，记录校验通过。未验收完整视觉及端侧运行，未发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-24T17:42:45+08:00｜核对中文组件布局、实例容器及属性键，补充 Progress 归零后切换检查
+
+- 改动：核对中文组件布局、实例容器及属性键，补充 Progress 归零后切换检查
+- 原因：试跑稿与正式稿外形相同，但多出试跑组件集、属性键不同，且零值隐藏覆盖会阻碍切回非零档。
+- 涉及文件：skills/bohr-component-docs/references/acceptance.md, skills/bohr-component-docs/references/translation.md, skills/bohr-component-docs/validation/plan.md；CHANGELOG.md
+- 验证：本地检查与 215 项测试通过。对照同库七个组件。Progress 试跑页与正式中文稿 49 节点逐项核对，保留授权的蓝色，60 次属性切换和还原、90 组布局复验通过。36 项设计检查通过，端侧两项不适用，记录校验通过。未做完整视觉验收或发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
