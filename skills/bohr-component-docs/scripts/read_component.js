@@ -15,10 +15,11 @@ function checked(data) {
   return data
 }
 if (roots) {
-  const footer = request.templateRole === "footer"
-  const source = footer ? await figma.getNodeByIdAsync(setId) : null
-  if (footer && (source?.type !== "COMPONENT" || source.remote || !source.key))
-    throw Error("missing local footer component")
+  const role = request.templateRole
+  const template = role === "header" || role === "footer"
+  const source = template ? await figma.getNodeByIdAsync(setId) : null
+  if (template && (source?.type !== "COMPONENT" || source.remote || !source.key))
+    throw Error("missing local " + role + " component")
   // Include hidden instance descendants, e.g. optional controls in table headers.
   figma.skipInvisibleInstanceChildren = false
   if (figma.skipInvisibleInstanceChildren) throw Error("cannot inspect hidden descendants")
@@ -27,18 +28,21 @@ if (roots) {
   for (const id of roots) {
     const root = await figma.getNodeByIdAsync(id)
     if (!root || !belongs(root) || !("findAllWithCriteria" in root)) throw Error("invalid root " + id)
-    let nodes = root.findAllWithCriteria({types:["INSTANCE"]})
-    let slots
-    if (footer) {
+    let nodes, slots
+    if (template) {
       const shown = n => n.visible && n.opacity !== 0
       const containers = root.children.filter(n => shown(n) && n.name === "Container")
       if (!shown(root) || containers.length !== 1) throw Error("ambiguous Examples container")
       const visible = containers[0].children.filter(shown)
-      // Include a static or misnamed last child even when no matching instance exists.
-      slots = visible.filter(n => /footer|页脚/i.test(n.name) || n === visible[visible.length - 1])
-      nodes = slots.filter(n => n.type === "INSTANCE")
+      // Check the actual position even when the layer is static or renamed.
+      const edge = role === "header" ? visible[0] : visible[visible.length - 1]
+      const pattern = role === "header" ? /header|页头|页眉/i : /footer|页脚/i
+      slots = visible.filter(n => n === edge || pattern.test(n.name))
+      nodes = (role === "header" ? visible : slots).filter(n => n.type === "INSTANCE")
+    } else {
+      nodes = root.findAllWithCriteria({types:["INSTANCE"]})
+      if (root.type === "INSTANCE") nodes.unshift(root)
     }
-    if (root.type === "INSTANCE") nodes.unshift(root)
     const matches = []
     const unresolved = []
     for (let start = 0; start < nodes.length; start += 50) {
@@ -61,13 +65,13 @@ if (roots) {
         if (a?.id !== id) throw Error("incomplete chain " + i.id)
         const match = {id:i.id, main:main.id, mainKey:main.key, setId:owner.id,
                        setKey:owner.key, remote:owner.remote, chain, hidden}
-        if (footer) Object.assign(match, {overrides:i.overrides,
+        if (role === "footer") Object.assign(match, {overrides:i.overrides,
           sizing:[i.layoutSizingHorizontal, i.layoutSizingVertical]})
         matches.push(match)
       })
     }
     const ref = {id, matches, unresolved, scanned:nodes.length}
-    if (footer) ref.footerSlots = slots.map(n => [n.id, n.type])
+    if (template) ref[role + "Slots"] = slots.map(n => [n.id, n.type])
     refs.push(ref)
   }
   return checked({fileKey, page, setId, refs, sourceKey:source?.key})

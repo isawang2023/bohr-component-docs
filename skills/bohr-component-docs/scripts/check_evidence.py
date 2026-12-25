@@ -8,6 +8,7 @@ import sys
 GROUPS = {"P", "A", "B", "C", "D", "C1", "C2", "E"}
 KINDS = {"raw-design", "raw-online"}
 BOHRIUM_FILE = "SmWwL4eUrBlNQAG6nfWqll"
+CHINESE_HEADER = "31899:1808"
 CHINESE_FOOTER = "31899:1821"
 
 
@@ -45,6 +46,7 @@ def validate(contract_path, report_path, require_assurance=True):
     errors.extend(validate_business_scenarios(c, expected))
     errors.extend(validate_task_contract(c, expected))
     errors.extend(validate_document_roots(c, expected, results))
+    errors.extend(validate_header(c, expected, results, report_path))
     errors.extend(validate_footer(c, expected, results, report_path))
     if not c.get("scope"):
         errors.append("缺任务范围")
@@ -196,17 +198,25 @@ def validate_document_roots(contract, checks, results):
     return errors
 
 
+def validate_header(contract, checks, results, report_path):
+    return validate_template_role(contract, checks, results, report_path, "header", CHINESE_HEADER, "页头")
+
+
 def validate_footer(contract, checks, results, report_path):
-    """Verify the visible footer from read_component.js, not a layout verdict."""
+    return validate_template_role(contract, checks, results, report_path, "footer", CHINESE_FOOTER, "页脚")
+
+
+def validate_template_role(contract, checks, results, report_path, role, source_id, label):
+    """Verify a visible Examples instance against its local Utility source."""
     from component_snapshot import references
     docs = "component-documentation" in contract.get("deliverables", [])
     roots = contract.get("document_roots")
     root = roots.get("examples") if isinstance(roots, dict) else None
     scoped = docs and isinstance(root, dict) and root.get("file_key") == BOHRIUM_FILE
-    ids = [k for k, item in checks.items() if item.get("template_role") == "footer"]
+    ids = [k for k, item in checks.items() if item.get("template_role") == role]
     if scoped and (len(ids) != 1 or not isinstance(root.get("checks"), list)
                    or ids[0] not in root["checks"]):
-        return ["examples: 缺唯一的中文页脚引用检查（template_role=footer）"]
+        return [f"examples: 缺唯一的中文{label}引用检查（template_role={role}）"]
     errors = []
     for key in ids:
         item, row = checks[key], results.get(key, {})
@@ -214,33 +224,34 @@ def validate_footer(contract, checks, results, report_path):
         if (item.get("applicable") is not True or item.get("group") != "B"
                 or item.get("evidence_kind") != "raw-design" or not isinstance(target, dict)
                 or target.get("file_key") != BOHRIUM_FILE or not target.get("node_id")):
-            errors.append(key + ": 中文页脚缺适用的 B 组检查或 Examples 定位")
+            errors.append(key + f": 中文{label}缺适用的 B 组检查或 Examples 定位")
             continue
         try:
             evidence = row["evidence"][0]
             if evidence["kind"] != "raw-design":
-                raise ValueError("首份证据须为页脚原始读回")
+                raise ValueError(f"首份证据须为{label}原始读回")
             raw = json.loads((report_path.parent / evidence["path"]).read_bytes())
             source = raw["sourceKey"]
             if not isinstance(source, str) or not source.strip():
                 raise ValueError("缺主组件 key")
-            master = dict(id=CHINESE_FOOTER, key=source)
+            master = dict(id=source_id, key=source)
             refs = references(dict(master, fileKey=BOHRIUM_FILE, variants=[master], refs=[]),
-                              [raw], {CHINESE_FOOTER})
+                              [raw], {source_id})
             node = target["node_id"]
             ref = next(r for r in raw["refs"] if r["id"] == node)
             matches = refs[node]
-            if len(matches) != 1 or ref["footerSlots"] != [[matches[0]["id"], "INSTANCE"]]:
-                raise ValueError("可见页脚须为唯一中文页脚实例")
+            if len(matches) != 1 or ref[role + "Slots"] != [[matches[0]["id"], "INSTANCE"]]:
+                raise ValueError(f"可见{label}须为唯一中文{label}实例")
             match = matches[0]
             chain = match["chain"]
-            if (match["main"] != CHINESE_FOOTER or match["hidden"] != []
+            if (match["main"] != source_id or match["hidden"] != []
                     or len(chain) != 3 or chain[1][1] != "Container" or chain[-1][0] != node):
                 raise ValueError("主组件或可见父链不符")
-            if match["overrides"] != [] or match["sizing"] != ["FILL", "HUG"]:
+            # Headers have page-specific titles, descriptions and links.
+            if role == "footer" and (match["overrides"] != [] or match["sizing"] != ["FILL", "HUG"]):
                 raise ValueError("存在实例覆盖或宽高模式不符")
         except (ValueError, OSError, TypeError, AttributeError, IndexError, KeyError, StopIteration) as exc:
-            errors.append(key + ": 中文页脚引用未通过，检查原始证据及目标节点 " + str(exc))
+            errors.append(key + f": 中文{label}引用未通过，检查原始证据及目标节点 " + str(exc))
     return errors
 
 

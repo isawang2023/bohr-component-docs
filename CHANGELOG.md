@@ -291,3 +291,11 @@
 - 涉及文件：skills/bohr-component-docs/scripts/check_evidence.py, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/test_delivery_manifest.py, skills/bohr-component-docs/references/bohrium-button-template.md, skills/bohr-component-docs/references/task-evidence.md；CHANGELOG.md
 - 验证：222 项自动测试通过，修改文件内部链接及 git diff --check 通过。修复前四份旧记录缺证据均被拦截，静态页脚回放均被拒绝，Figma 正式 Sonner、Alert、Progress 和 Kbd 的页脚读回均通过专项检查。未做整库或客户端复验。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-25T11:19:32+08:00｜中文 Examples 验收增加中文页头主组件引用检查，保留各页标题、说明和链接
+
+- 改动：中文 Examples 验收增加中文页头主组件引用检查，保留各页标题、说明和链接
+- 原因：旧脚本只校验页脚，中文文案仍引用旧 Header 时能通过验收。按 Utility 中文页头 31899:1808 校验实例和位置。
+- 涉及文件：skills/bohr-component-docs/scripts/check_evidence.py, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/test_delivery_manifest.py, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/references/bohrium-button-template.md；CHANGELOG.md
+- 验证：新增异常用例在旧脚本下出现 10 处漏检，修改后 229 项测试通过，git diff --check 通过。Figma 只读复核 Utility 模板页头页脚通过，Sonner、Alert、Progress、Kbd 页脚通过，五页均未引用中文页头（含 Button），Button 页脚也未通过。未修改设计稿，未全库扫描。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

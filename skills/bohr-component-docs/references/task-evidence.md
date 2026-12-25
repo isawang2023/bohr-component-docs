@@ -10,7 +10,11 @@
 
 ## 生成前
 
-玻尔设计系统文件的中文 Examples 必须在已有 B 组检查中标记一项 `template_role: "footer"`，关联 examples 根。局部修页脚也使用该标记，结果的 `target_root` 填写 Examples 的 `file_key` 和 `node_id`，无需补其他根。按[模板](bohrium-button-template.md)核对后，以 [read_component.js](../scripts/read_component.js) 的原始 JSON 作为这项检查的第一份 `raw-design` 证据。请求使用实际文件、页面和 Examples 根，例如：
+玻尔设计系统文件的中文 Examples 在 B 组分别标记一项 `template_role: "header"` 和一项 `template_role: "footer"`，都关联 examples 根。局部修复只标记涉及的项。结果的 `target_root` 填写 Examples 的 `file_key` 和 `node_id`。按[模板](bohrium-button-template.md)核对后，每项的第一份 `raw-design` 证据使用 [read_component.js](../scripts/read_component.js) 对应的原始 JSON。替换实际页面和 Examples 根后分别请求。
+
+```json
+{"fileKey":"SmWwL4eUrBlNQAG6nfWqll","page":"118:2756","roots":["31647:72908"],"setId":"31899:1808","templateRole":"header"}
+```
 
 ```json
 {"fileKey":"SmWwL4eUrBlNQAG6nfWqll","page":"118:2756","roots":["31647:72908"],"setId":"31899:1821","templateRole":"footer"}
