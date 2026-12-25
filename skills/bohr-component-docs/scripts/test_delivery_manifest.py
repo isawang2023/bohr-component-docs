@@ -1,5 +1,7 @@
 """Synthetic record validation; does not certify Figma contents."""
+import json
 import unittest
+from check_evidence import BOHRIUM_FILE, CHINESE_FOOTER, digest
 import test_check_evidence as fixtures
 
 
@@ -49,3 +51,68 @@ class DeliveryManifestTests(unittest.TestCase):
         self.contract.pop('deliverables')
         self.contract.pop('document_roots')
         self.assertEqual([], self.run_check()['errors'])
+
+
+class FooterTests(unittest.TestCase):
+    run_check = fixtures.EvidenceTests.run_check
+
+    def setUp(self):
+        DeliveryManifestTests.setUp(self)
+        root = self.contract['document_roots']['examples']
+        root['file_key'] = BOHRIUM_FILE
+        for row in self.report['checks']:
+            if row['id'] in root['checks']:
+                row['target_root']['file_key'] = BOHRIUM_FILE
+        self.item = next(x for x in self.contract['checks'] if x['id'] == 'examples-B')
+        self.item['template_role'] = 'footer'
+        self.row = next(x for x in self.report['checks'] if x['id'] == 'examples-B')
+        self.match = dict(id='i', main=CHINESE_FOOTER, setId=CHINESE_FOOTER,
+                          mainKey='key', setKey='key', remote=False, overrides=[],
+                          hidden=[], sizing=['FILL', 'HUG'], chain=[
+                              ['i', '页脚', 'INSTANCE'], ['c', 'Container', 'FRAME'],
+                              ['examples', 'Examples', 'FRAME']])
+        self.ref = dict(id='examples', matches=[self.match], scanned=1,
+                        unresolved=[], footerSlots=[['i', 'INSTANCE']])
+
+    def errors(self):
+        raw = self.root / 'footer.json'
+        raw.write_text(json.dumps(dict(fileKey=BOHRIUM_FILE, setId=CHINESE_FOOTER,
+                                       page='page', sourceKey='key', refs=[self.ref])))
+        self.row['evidence'] = [dict(path=raw.name, kind='raw-design',
+                                     sha256=digest(raw), locator='examples')]
+        return self.run_check()['errors']
+
+    def test_visible_footer_passes(self):
+        self.assertEqual([], self.errors())
+
+    def test_layout_alone_is_insufficient(self):
+        del self.item['template_role']
+        self.assertIn('页脚', str(self.errors()))
+
+    def test_missing_readback_is_rejected(self):
+        self.assertIn('页脚', str(self.run_check()['errors']))
+
+    def test_empty_static_or_duplicate_slots_fail(self):
+        for slots in ([], [['i','FRAME']], [['i','INSTANCE'],['old','FRAME']]):
+            with self.subTest(slots=slots):
+                self.ref['footerSlots'] = slots
+                self.assertIn('页脚', str(self.errors()))
+
+    def test_wrong_source_hidden_overridden_or_fixed_fail(self):
+        for field, value in [('main','other'), ('mainKey','other'), ('hidden',['c']),
+                             ('overrides',['characters']), ('sizing',['FIXED','HUG'])]:
+            with self.subTest(field=field):
+                self.ref['matches'] = [{**self.match, field:value}]
+                self.assertIn('页脚', str(self.errors()))
+
+    def test_another_examples_root_fails(self):
+        self.ref['id'] = self.match['chain'][-1][0] = 'other'
+        self.assertIn('页脚', str(self.errors()))
+
+    def test_local_footer_repair_needs_no_other_roots(self):
+        self.contract.update(task_mode='local', deliverables=[])
+        self.contract['request_basis']['requested_mode'] = 'local'
+        del self.contract['document_roots']
+        self.assertEqual([], self.errors())
+        self.match['main'] = 'other'
+        self.assertIn('页脚', str(self.errors()))

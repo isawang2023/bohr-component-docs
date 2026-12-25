@@ -10,6 +10,12 @@
 
 ## 生成前
 
+玻尔设计系统文件的中文 Examples 必须在已有 B 组检查中标记一项 `template_role: "footer"`，关联 examples 根。局部修页脚也使用该标记，结果的 `target_root` 填写 Examples 的 `file_key` 和 `node_id`，无需补其他根。按[模板](bohrium-button-template.md)核对后，以 [read_component.js](../scripts/read_component.js) 的原始 JSON 作为这项检查的第一份 `raw-design` 证据。请求使用实际文件、页面和 Examples 根，例如：
+
+```json
+{"fileKey":"SmWwL4eUrBlNQAG6nfWqll","page":"118:2756","roots":["31647:72908"],"setId":"31899:1821","templateRole":"footer"}
+```
+
 完整 Figma 组件文档先按 [交付标准](delivery-standard.md) 声明 `component-documentation` 及 `document_roots`，定位 assets/rules/examples/components 四个检查位置并分别关联检查项。业务扩展时，分别记录 components 内组件块清单、rules 内业务展示所属条款、examples 原例对照范围及精选用法的理由、来源和实际可见内容。分别读回实例到所属根、主组件与嵌套状态的引用。纯组合的 assets 指向基础组件，不要求存在中间的业务主组件。确有独立业务组件时增查其引用和嵌套变体。若仅复用外部共享资产，记录子区内实例到原主组件的引用。四处定位只对应三块正式内容；明确跨文件要求另记 `separate_document_files: true`。纯局部修复使用 task_mode=local，只登记受影响节点与检查，不声明代表整套产物的 component-documentation，不要求 document_roots；原完整任务分批不因此改为 local 或删除四根。
 
 保存 `contract.json`：先声明 task_mode 与 request_basis，档位变更按 [当前记录格式](delivery-contract.md#当前记录格式schema_version-2) 保存 scope_change。任务范围、三类参照（视觉模板、组件能力/案例、线上来源；不适用说明原因）、参考案例/状态逐项清单和检查项。P/A/B/C/D/C1/C2/E沿用acceptance.md；每组至少一项，局部任务的无关组记不适用及理由。适用组按实际案例/状态展开，不能只留“整体检查通过”一行。每个参考案例和要求的端侧场景至少关联一个检查项。以主组件链、状态、内容区分案例，不按名称或数量替代。

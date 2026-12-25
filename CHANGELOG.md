@@ -283,3 +283,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/business-extension.md, skills/bohr-component-docs/references/translation.md；CHANGELOG.md
 - 验证：215 项自动测试通过。3 个修改文件的 62 处内部引用和锚点检查通过。Sonner、Progress、Kbd 正式中文稿分别完成 42、28、46 项记录校验，原稿保护核对一致，已复核 Alert 深浅各 14 例。未新做线上实机或截图验收，KbdGroup 隐藏首键的历史问题保留。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-25T10:54:46+08:00｜在正式验收入口检查玻尔中文示例页的页脚主组件引用
+
+- 改动：在正式验收入口检查玻尔中文示例页的页脚主组件引用
+- 原因：原脚本只验证 Examples 分组和证据登记，修复前四份静态页脚记录均可通过。复用现有实例引用校验，在 B 组检查唯一可见页脚、来源、父链、实例覆盖和宽高模式。
+- 涉及文件：skills/bohr-component-docs/scripts/check_evidence.py, skills/bohr-component-docs/scripts/read_component.js, skills/bohr-component-docs/scripts/test_delivery_manifest.py, skills/bohr-component-docs/references/bohrium-button-template.md, skills/bohr-component-docs/references/task-evidence.md；CHANGELOG.md
+- 验证：222 项自动测试通过，修改文件内部链接及 git diff --check 通过。修复前四份旧记录缺证据均被拦截，静态页脚回放均被拒绝，Figma 正式 Sonner、Alert、Progress 和 Kbd 的页脚读回均通过专项检查。未做整库或客户端复验。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

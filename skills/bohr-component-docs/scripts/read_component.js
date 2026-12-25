@@ -15,6 +15,10 @@ function checked(data) {
   return data
 }
 if (roots) {
+  const footer = request.templateRole === "footer"
+  const source = footer ? await figma.getNodeByIdAsync(setId) : null
+  if (footer && (source?.type !== "COMPONENT" || source.remote || !source.key))
+    throw Error("missing local footer component")
   // Include hidden instance descendants, e.g. optional controls in table headers.
   figma.skipInvisibleInstanceChildren = false
   if (figma.skipInvisibleInstanceChildren) throw Error("cannot inspect hidden descendants")
@@ -23,7 +27,17 @@ if (roots) {
   for (const id of roots) {
     const root = await figma.getNodeByIdAsync(id)
     if (!root || !belongs(root) || !("findAllWithCriteria" in root)) throw Error("invalid root " + id)
-    const nodes = root.findAllWithCriteria({types:["INSTANCE"]})
+    let nodes = root.findAllWithCriteria({types:["INSTANCE"]})
+    let slots
+    if (footer) {
+      const shown = n => n.visible && n.opacity !== 0
+      const containers = root.children.filter(n => shown(n) && n.name === "Container")
+      if (!shown(root) || containers.length !== 1) throw Error("ambiguous Examples container")
+      const visible = containers[0].children.filter(shown)
+      // Include a static or misnamed last child even when no matching instance exists.
+      slots = visible.filter(n => /footer|页脚/i.test(n.name) || n === visible[visible.length - 1])
+      nodes = slots.filter(n => n.type === "INSTANCE")
+    }
     if (root.type === "INSTANCE") nodes.unshift(root)
     const matches = []
     const unresolved = []
@@ -45,13 +59,18 @@ if (roots) {
           a = a.parent
         }
         if (a?.id !== id) throw Error("incomplete chain " + i.id)
-        matches.push({id:i.id, main:main.id, mainKey:main.key, setId:owner.id,
-                      setKey:owner.key, remote:owner.remote, chain, hidden})
+        const match = {id:i.id, main:main.id, mainKey:main.key, setId:owner.id,
+                       setKey:owner.key, remote:owner.remote, chain, hidden}
+        if (footer) Object.assign(match, {overrides:i.overrides,
+          sizing:[i.layoutSizingHorizontal, i.layoutSizingVertical]})
+        matches.push(match)
       })
     }
-    refs.push({id, matches, unresolved, scanned:nodes.length})
+    const ref = {id, matches, unresolved, scanned:nodes.length}
+    if (footer) ref.footerSlots = slots.map(n => [n.id, n.type])
+    refs.push(ref)
   }
-  return checked({fileKey, page, setId, refs})
+  return checked({fileKey, page, setId, refs, sourceKey:source?.key})
 }
 const s = await figma.getNodeByIdAsync(setId)
 if (!s || !["COMPONENT_SET","COMPONENT"].includes(s.type) ||
