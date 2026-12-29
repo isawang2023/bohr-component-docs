@@ -307,3 +307,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/acceptance.md；CHANGELOG.md
 - 验证：229 项测试通过，入口校验通过，43 份 Markdown 的 228 条相对链接（含 51 个锚点）可达，git diff --check 通过。本次只修正文档指引，未改 Figma。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-29T11:01:39+08:00｜组件 JSON 纳入第五项正式交付，增加页面索引、资产和引用校验
+
+- 改动：组件 JSON 纳入第五项正式交付，增加页面索引、资产和引用校验
+- 原因：组件修改后同步刷新属性、规则和实例映射，避免设计稿与本地数据脱节
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/check_json_delivery.py, skills/bohr-component-docs/scripts/test_json_delivery.py；CHANGELOG.md
+- 验证：233 项单测通过，68 页 280 份资产通过交付校验和精确查询，6 项异常检查通过。已回读飞书 68 项。未做业务实测、安装或发布。
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
