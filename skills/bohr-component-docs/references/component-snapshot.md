@@ -85,5 +85,13 @@ python3 -B scripts/component_options.py tabs.json '{"Variant":"Line","Orientatio
 1. 先固定文件、页面、权威组件集或独立主组件 ID、实际变体数和规则与示例定位。按读取证据建立独立 inventory.json，保留原始读回。先与旧清单比较新增、删除、迁移、失效和人工确认，不按同名自动替换。对引用方也检查影响。
 2. 属性、状态或尺寸变化更新 v1 快照。规则变化同步选型与约束。实例、示例或案例变化同步组合、主组件 ID 及出处。按当前证据重建页面入口和查询索引，核对每一处变化。只变排版且数据无差异时记录比对结果。历史端侧记录保留日期和原结论，不补造实测。
 3. 包根 index.json 含 file_key 和 pages 数组，每项含 page、path、sha256。页面文件含 file_key、page、kind、rules（node、text）、examples（node、instances）、assets、references、evidence_sha256。assets 每项含 id、path、sha256，路径相对包根，指向独立 v1 文件。仅规则页用 rules，组合引用页用 references 并列出依赖页面 ID，二者 assets 为空。普通页 kind 为 assets。无独立示例时 node 为空并注明原因。有效主组件缺失不得改报规则型。
-4. inventory.json 含 file_key、pages。pages 按页面 ID 索引，每页记录 kind、rules 和 examples 节点 ID、assets（主组件 ID 到变体数的映射）、evidence_sha256（当前核对证据的 SHA-256）。从原始依据独立建立，不能从待验包倒推。运行 `python3 -B scripts/check_json_delivery.py 包目录 inventory.json`。另核对结构、实际属性和变体、实例父链、规则语义与来源。缺项、失效或读取失败保留缺口，不得以旧数据或脚本成功代替本次通过。
+4. inventory.json 含 file_key、pages。pages 按页面 ID 索引，每页记录 kind、rules 和 examples 节点 ID、assets（主组件 ID 到变体数的映射）、evidence_sha256（当前核对证据的 SHA-256）。从原始依据独立建立，不能从待验包倒推。修改任务走[统一收尾](task-evidence.md#收尾)。仅独立复查数据包时可运行 `python3 -B scripts/check_json_delivery.py bundle inventory.json`。另核对结构、实际属性和变体、实例父链、规则语义与来源。缺项、失效或读取失败保留缺口，不得以旧数据或脚本成功代替本次通过。
 5. 每次记录组件 ID、版本、路径、变更和生成、验收两种状态。按工作区同步约定更新总览「组件 JSON / JSON」和对应唯一明细，回读五项及进度公式。无授权只登记本地。保留人工记录，业务实测独立。仅有第五项通过不推定其余项通过。
+
+### 独立取源文件
+
+在任务目录下保留原始回读记录。每次修改后从本次回读生成以下核对数据，未变化部分需有可复用依据。禁止从待验 bundle 复制或反推。文件名中的节点 ID 将冒号替换成短横线。
+
+- evidence/页面ID.json 的 rules 对象含 id（页面）、r（规则节点）、e（示例节点）、issues（未解决问题列表）、text（按顺序的节点 ID 与原文对）、instances 和 exampleInstances（规则与示例实例映射）。有多展示页或归属修正时保留顶层 chart 或 resolution。用该文件实际字节计算 evidence_sha256。
+- evidence/assets/页面ID/资产ID.json 按本规范 v1 从独立回读整理，保存来源、属性、尺寸、覆盖、选项、组合、约束、用例和适用的交换目标及缺口。引用型页面在清单 references 或 evidence/references/页面ID.json 登记来源页 ID 数组。
+- bundle/index.json 指向 pages/ 下的页面记录，页面记录再指向 data/ 下的资产快照。同步修改受影响的正文、实例映射、资产、各级摘要和相关预览，再复核差异和台账。脚本只比较提供的文件，不能识别源记录和交付包同时停留在旧版本的情况。

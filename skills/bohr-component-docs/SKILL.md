@@ -1,6 +1,6 @@
 ---
 name: bohr-component-docs
-description: Use when 从 Figma 导出或对比玻尔组件属性 JSON，整理、搭建、修复或验收玻尔 UI 组件文档（Rules、Examples、中文 Components），或基于现有组件扩展业务主组件、变体、状态与布局。不用于普通翻译、整页视觉设计或推断研发实现。
+description: Use when 从 Figma 导出或对比玻尔组件属性 JSON，修改玻尔组件文案、属性、尺寸或实例，整理、搭建、修复或验收玻尔 UI 组件文档（Rules、Examples、中文 Components），或基于现有组件扩展业务主组件、变体、状态与布局。不用于普通翻译、整页视觉设计或推断研发实现。
 ---
 
 # 玻尔组件
@@ -19,7 +19,7 @@ description: Use when 从 Figma 导出或对比玻尔组件属性 JSON，整理�
 
 ## 第五项正式交付 · 组件 JSON
 
-资产与状态矩阵、规则、中文组件、示例、组件 JSON 分别验收。新增、整理、修复或补充时必须按[第五项交付与增量更新](references/component-snapshot.md#第五项交付与增量更新)比对影响，更新受影响的快照、规则、实例映射和索引。交付前运行 scripts/check_json_delivery.py，登记差异、版本和同步状态。未交付或未通过的适用 JSON 不得计为五项完成。既有四个画布检查位置不增加虚拟节点。
+资产与状态矩阵、规则、中文组件、示例、组件 JSON 分别验收。新增、整理、修复或补充时必须按[第五项交付与增量更新](references/component-snapshot.md#第五项交付与增量更新)比对影响，更新受影响的快照、规则、实例映射和索引。即使用户只说改一处文案、尺寸、状态或实例，未提 JSON，也要在任务开始时登记 component_scope，修改后重新读取受影响设计数据，更新第五项并按[统一收尾](references/task-evidence.md#收尾)运行 scripts/check_evidence.py。该入口自动核验 JSON，无需额外开关。检查 json_delivery 和总结果，缺失、过期或不一致时修复并重跑，未通过不得报完成。登记差异、版本和同步状态。未交付或未通过的适用 JSON 不得计为五项完成。既有四个画布检查位置不增加虚拟节点。
 
 ## 三档任务与正式交付物
 

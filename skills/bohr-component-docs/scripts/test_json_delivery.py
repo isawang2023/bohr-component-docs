@@ -10,12 +10,17 @@ class DeliveryTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name) / 'bundle'
+        self.root.mkdir()
+        self.source = self.root.parent / 'evidence/1.json'
+        self.source.parent.mkdir()
+        self.source.write_text(json.dumps(dict(rules=dict(id='1', r='2', issues=[],
+            text=[['3', '规则']], instances=[], exampleInstances=[]))))
         self.entry = dict(page='1', file_key='file', kind='rules', assets=[],
-                          rules=dict(node='2', text=[['3', '规则']]),
-                          examples=dict(node=None, instances=[]), evidence_sha256='a' * 64)
+                          rules=dict(node='2', text=[['3', '规则']], instances=[]),
+                          examples=dict(node=None, instances=[], reason='仅规则'), evidence_sha256=digest(self.source))
         self.expected = dict(file_key='file', pages={'1': dict(kind='rules', assets={},
-                             rules='2', examples=None, evidence_sha256='a' * 64)})
+                             rules='2', examples=None, evidence_sha256=digest(self.source))})
         self.save()
 
     def save(self):
@@ -34,7 +39,7 @@ class DeliveryTest(unittest.TestCase):
 
     def test_invalid_reference(self):
         self.entry.update(kind='references', references=['missing'])
-        self.expected['pages']['1']['kind'] = 'references'
+        self.expected['pages']['1'].update(kind='references', references=['missing'])
         self.save()
         with self.assertRaises(ValueError):
             check(self.root, self.expected)

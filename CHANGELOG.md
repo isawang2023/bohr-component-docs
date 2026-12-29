@@ -315,3 +315,11 @@
 - 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/scripts/check_json_delivery.py, skills/bohr-component-docs/scripts/test_json_delivery.py；CHANGELOG.md
 - 验证：233 项单测通过，68 页 280 份资产通过交付校验和精确查询，6 项异常检查通过。已回读飞书 68 项。未做业务实测、安装或发布。
 - 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。
+
+## 2026-12-29T11:21:26+08:00｜组件修改统一收尾自动核验第五项 JSON，核对独立来源并拦截漏交
+
+- 改动：组件修改统一收尾自动核验第五项 JSON，核对独立来源并拦截漏交
+- 原因：普通局部修改容易漏检，单靠摘要无法发现正文、实例及资产内容偏差
+- 涉及文件：skills/bohr-component-docs/SKILL.md, skills/bohr-component-docs/references/component-snapshot.md, skills/bohr-component-docs/references/task-evidence.md, skills/bohr-component-docs/scripts/check_evidence.py, skills/bohr-component-docs/scripts/check_json_delivery.py, skills/bohr-component-docs/scripts/test_check_evidence.py, skills/bohr-component-docs/scripts/test_json_delivery.py, skills/bohr-component-docs/scripts/test_component_closeout.py；CHANGELOG.md
+- 验证：237 项测试通过，68 页 280 资产离线复查通过，Button 普通收尾 8 轮按预期通过或拦截，未做业务实测
+- 记录范围：本地 Git；本次不推送 GitHub，不同步安装或发布卡片。

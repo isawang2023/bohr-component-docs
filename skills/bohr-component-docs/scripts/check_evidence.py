@@ -30,6 +30,35 @@ def index(rows):
 
 
 def validate(contract_path, report_path, require_assurance=True):
+    """All normal closeouts check the fifth deliverable, even for a local edit."""
+    result = _validate_records(contract_path, report_path, require_assurance)
+    from check_json_delivery import check, read, require
+    try:
+        directory = contract_path.resolve().parent
+        contract = read(contract_path)
+        inventory = read(directory / 'inventory.json')
+        delivery = check(directory / 'bundle', inventory)
+        scope = contract['component_scope']
+        require(scope['file_key'] == inventory['file_key'] and isinstance(scope['pages'], list)
+                and scope['pages']
+                and set(scope['pages']) == set(inventory['pages']), 'task scope mismatch')
+        roots = contract.get('document_roots', {})
+        for role in ('rules', 'examples'):
+            if role in roots:
+                node = roots[role]
+                require(node['file_key'] == inventory['file_key'] and any(
+                    row[role] == node['node_id'] for row in inventory['pages'].values()),
+                    'task root mismatch: ' + role)
+        result['json_delivery'] = dict(delivery, status='通过')
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+        result['json_delivery'] = {'status': '未通过', 'reason': str(exc)}
+        result['errors'].append('第五项组件 JSON: ' + str(exc))
+        result['record_check'] = '未通过'
+    return result
+
+
+def _validate_records(contract_path, report_path, require_assurance=True):
+    """Internal evidence checks only. No delivery decision."""
     c = json.loads(contract_path.read_text())
     r = json.loads(report_path.read_text())
     if not isinstance(c, dict) or not isinstance(r, dict):

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_evidence import digest, validate
+from check_evidence import digest, _validate_records
 
 
 class EvidenceTests(unittest.TestCase):
@@ -44,7 +44,7 @@ class EvidenceTests(unittest.TestCase):
         cp.write_text(json.dumps(self.contract))
         self.report["contract_sha256"] = digest(cp)
         rp.write_text(json.dumps(self.report))
-        return validate(cp, rp, require_assurance=False)  # Explicit legacy contract fixtures; new tests declare assurance_version.
+        return _validate_records(cp, rp, require_assurance=False)  # Explicit legacy contract fixtures; new tests declare assurance_version.
 
     def test_complete_record(self):
         self.assertFalse(self.run_check()["errors"])
